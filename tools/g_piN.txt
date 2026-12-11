@@ -1,0 +1,4 @@
+4 d:N0>P0 d:P1>N1 u:N0>N1 u:N0>P1 u:P0>N1
+4 d:N0>N1 d:P1>P0 u:N0>N1 u:N0>P1 u:P0>N1
+2 d:N0>P0 d:P1>N1 u:N0>N1 u:N0>N1 u:P0>P1
+2 d:N0>N1 d:P1>P0 u:N0>N1 u:N0>N1 u:P0>P1

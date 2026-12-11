@@ -1,0 +1,759 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=1.7cm]{geometry}
+\usepackage{amsmath}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage[colorlinks=true,urlcolor=blue!50!black]{hyperref}
+\usepackage{xcolor}
+\definecolor{cfwd}{RGB}{31,94,184}
+\definecolor{cbwd}{RGB}{200,55,45}
+\definecolor{csame}{RGB}{38,140,76}
+\definecolor{cnuc}{RGB}{243,156,18}
+\definecolor{cpion}{RGB}{142,68,173}
+\tikzset{nuc/.style={circle, draw=cnuc!80!black, fill=cnuc!25, line width=0.8pt,
+                     minimum size=6mm, inner sep=0pt, font=\scriptsize\bfseries},
+         pion/.style={circle, draw=cpion!80!black, fill=cpion!15, line width=0.8pt,
+                      minimum size=5.5mm, inner sep=0pt, font=\scriptsize},
+         fwd/.style={->, line width=1pt, cfwd},
+         bwd/.style={->, line width=1pt, cbwd},
+         same/.style={->, line width=1pt, csame, densely dashed},
+         sinkband/.style={fill=cfwd!6},
+         srcband/.style={fill=cbwd!6},
+         badge/.style={rounded corners=2pt, fill=black!6, font=\scriptsize, inner sep=2pt}}
+\usepackage{titlesec}
+\titleformat{\subsection}{\large\bfseries\color{cfwd!70!black}}{}{0pt}{}[\vspace{-2pt}{\color{cfwd!40}\titlerule[0.8pt]}]
+\pagestyle{empty}
+\begin{document}
+\begin{center}{\Large Quark-line diagrams of $\sigma N\to\sigma N$, $I=1/2$ (DistillWick)}\end{center}
+
+\noindent\textbf{Operator.} $\sigma N$ with $\sigma = (\pi\pi)_{I=0} = (\pi^+\pi^- + \pi^-\pi^+ + \pi^0\pi^0)/\sqrt3$,
+$\pi^+ = \bar d\gamma_5 u$, $\pi^- = \bar u\gamma_5 d$, $\pi^0 = (\bar u\gamma_5 u - \bar d\gamma_5 d)/\sqrt2$, and the proton
+$N = \varepsilon_{abc}\,u_a(u_b^T C\gamma_5 d_c)$; $I_3 = +1/2$. The source operators are the conjugates.
+
+\noindent\textbf{Counting.}
+\begin{itemize}
+  \item \texttt{WickContract} gives 6624 Wick terms (all flavor components of $\sigma$).
+  \item With $m_u = m_d$ the $u$ and $d$ propagators are equal. Adding terms that become identical
+        leaves 1378 nonzero terms; the rest cancel.
+  \item Ignoring flavor and the order of the two pions at each time, the terms fall into 66 quark-line
+        topologies; \textbf{31 survive}, 35 cancel completely. Every topology with a single-pion loop
+        cancels, as it must: $\mathrm{tr}[\gamma_5 S_u] - \mathrm{tr}[\gamma_5 S_d] = 0$.
+\end{itemize}
+
+\noindent\textbf{How to read.} Sink $t_1$ on the left, source $t_0$ on the right; the nucleon on top, the two pions below.
+An arrow is a quark propagator from the hadron of $\bar q$ to the hadron of $q$. The badge gives the topology number and the
+number of nonzero terms.
+
+\begin{center}
+\begin{tikzpicture}[>={Stealth[length=1.7mm]}, every node/.style={font=\small}]
+  \node[nuc] at (0,0) {$N$}; \node[right] at (0.35,0) {nucleon};
+  \node[pion] at (2.4,0) {$\pi$}; \node[right] at (2.75,0) {pion};
+  \draw[fwd] (4.6,0) -- (5.4,0); \node[right] at (5.45,0) {$t_0\to t_1$};
+  \draw[bwd] (7.0,0) -- (7.8,0); \node[right] at (7.85,0) {$t_1\to t_0$};
+  \draw[same] (9.4,0) -- (10.2,0); \node[right] at (10.25,0) {same time slice};
+\end{tikzpicture}
+\end{center}
+
+\subsection*{Connected (20 topologies)}
+\noindent
+\begin{minipage}{0.32\textwidth}\centering
+\begin{tikzpicture}[>={Stealth[length=1.7mm]}, scale=0.95]
+\fill[sinkband, rounded corners=3pt] (-0.45,-0.45) rectangle (0.45,2.65);
+\fill[srcband, rounded corners=3pt] (2.55,-0.45) rectangle (3.45,2.65);
+\node[font=\tiny, text=black!55] at (0,2.85) {$t_1$};
+\node[font=\tiny, text=black!55] at (3,2.85) {$t_0$};
+\node[nuc] (N1) at (0.00,2.20) {$N$};
+\node[pion] (A1) at (0.00,1.10) {$\pi$};
+\node[pion] (B1) at (0.00,0.00) {$\pi$};
+\node[nuc] (N0) at (3.00,2.20) {$N$};
+\node[pion] (A0) at (3.00,1.10) {$\pi$};
+\node[pion] (B0) at (3.00,0.00) {$\pi$};
+\draw[fwd] (A0) to[bend left=12] (A1);
+\draw[same] (A1) to[bend left=38] (N1);
+\draw[fwd] (B0) to[bend left=12] (N1);
+\draw[same] (B1) to[bend left=38] (N1);
+\draw[same] (N0) to[bend left=38] (A0);
+\draw[same] (N0) to[bend left=38] (B0);
+\draw[fwd] (N0) to[bend left=12] (B1);
+\node[badge] at (1.5,-0.85) {\#1 \;\textbar\; 128 terms};
+\end{tikzpicture}
+\end{minipage}%
+\begin{minipage}{0.32\textwidth}\centering
+\begin{tikzpicture}[>={Stealth[length=1.7mm]}, scale=0.95]
+\fill[sinkband, rounded corners=3pt] (-0.45,-0.45) rectangle (0.45,2.65);
+\fill[srcband, rounded corners=3pt] (2.55,-0.45) rectangle (3.45,2.65);
+\node[font=\tiny, text=black!55] at (0,2.85) {$t_1$};
+\node[font=\tiny, text=black!55] at (3,2.85) {$t_0$};
+\node[nuc] (N1) at (0.00,2.20) {$N$};
+\node[pion] (A1) at (0.00,1.10) {$\pi$};
+\node[pion] (B1) at (0.00,0.00) {$\pi$};
+\node[nuc] (N0) at (3.00,2.20) {$N$};
+\node[pion] (A0) at (3.00,1.10) {$\pi$};
+\node[pion] (B0) at (3.00,0.00) {$\pi$};
+\draw[fwd] (A0) to[bend left=12] (N1);
+\draw[bwd] (A1) to[bend left=12] (A0);
+\draw[fwd] (B0) to[bend left=12] (N1);
+\draw[same] (B1) to[bend left=38] (N1);
+\draw[fwd] (N0) to[bend left=12] (A1);
+\draw[same] (N0) to[bend left=38] (B0);
+\draw[fwd] (N0) to[bend left=12] (B1);
+\node[badge] at (1.5,-0.85) {\#2 \;\textbar\; 128 terms};
+\end{tikzpicture}
+\end{minipage}%
+\begin{minipage}{0.32\textwidth}\centering
+\begin{tikzpicture}[>={Stealth[length=1.7mm]}, scale=0.95]
+\fill[sinkband, rounded corners=3pt] (-0.45,-0.45) rectangle (0.45,2.65);
+\fill[srcband, rounded corners=3pt] (2.55,-0.45) rectangle (3.45,2.65);
+\node[font=\tiny, text=black!55] at (0,2.85) {$t_1$};
+\node[font=\tiny, text=black!55] at (3,2.85) {$t_0$};
+\node[nuc] (N1) at (0.00,2.20) {$N$};
+\node[pion] (A1) at (0.00,1.10) {$\pi$};
+\node[pion] (B1) at (0.00,0.00) {$\pi$};
+\node[nuc] (N0) at (3.00,2.20) {$N$};
+\node[pion] (A0) at (3.00,1.10) {$\pi$};
+\node[pion] (B0) at (3.00,0.00) {$\pi$};
+\draw[fwd] (A0) to[bend left=12] (A1);
+\draw[bwd] (A1) to[bend left=12] (B0);
+\draw[fwd] (B0) to[bend left=12] (N1);
+\draw[same] (B1) to[bend left=38] (N1);
+\draw[same] (N0) to[bend left=38] (A0);
+\draw[fwd] (N0) to[bend left=12] (B1);
+\draw[fwd] (N0) to[bend left=12] (N1);
+\node[badge] at (1.5,-0.85) {\#3 \;\textbar\; 80 terms};
+\end{tikzpicture}
+\end{minipage}%
+\par\medskip\noindent
+\begin{minipage}{0.32\textwidth}\centering
+\begin{tikzpicture}[>={Stealth[length=1.7mm]}, scale=0.95]
+\fill[sinkband, rounded corners=3pt] (-0.45,-0.45) rectangle (0.45,2.65);
+\fill[srcband, rounded corners=3pt] (2.55,-0.45) rectangle (3.45,2.65);
+\node[font=\tiny, text=black!55] at (0,2.85) {$t_1$};
+\node[font=\tiny, text=black!55] at (3,2.85) {$t_0$};
+\node[nuc] (N1) at (0.00,2.20) {$N$};
+\node[pion] (A1) at (0.00,1.10) {$\pi$};
+\node[pion] (B1) at (0.00,0.00) {$\pi$};
+\node[nuc] (N0) at (3.00,2.20) {$N$};
+\node[pion] (A0) at (3.00,1.10) {$\pi$};
+\node[pion] (B0) at (3.00,0.00) {$\pi$};
+\draw[fwd] (A0) to[bend left=12] (A1);
+\draw[same] (A1) to[bend left=38] (B1);
+\draw[fwd] (B0) to[bend left=12] (N1);
+\draw[same] (B1) to[bend left=38] (N1);
+\draw[same] (N0) to[bend left=38] (A0);
+\draw[same] (N0) to[bend left=38] (B0);
+\draw[fwd] (N0) to[bend left=12] (N1);
+\node[badge] at (1.5,-0.85) {\#4 \;\textbar\; 80 terms};
+\end{tikzpicture}
+\end{minipage}%
+\begin{minipage}{0.32\textwidth}\centering
+\begin{tikzpicture}[>={Stealth[length=1.7mm]}, scale=0.95]
+\fill[sinkband, rounded corners=3pt] (-0.45,-0.45) rectangle (0.45,2.65);
+\fill[srcband, rounded corners=3pt] (2.55,-0.45) rectangle (3.45,2.65);
+\node[font=\tiny, text=black!55] at (0,2.85) {$t_1$};
+\node[font=\tiny, text=black!55] at (3,2.85) {$t_0$};
+\node[nuc] (N1) at (0.00,2.20) {$N$};
+\node[pion] (A1) at (0.00,1.10) {$\pi$};
+\node[pion] (B1) at (0.00,0.00) {$\pi$};
+\node[nuc] (N0) at (3.00,2.20) {$N$};
+\node[pion] (A0) at (3.00,1.10) {$\pi$};
+\node[pion] (B0) at (3.00,0.00) {$\pi$};
+\draw[fwd] (A0) to[bend left=12] (A1);
+\draw[same] (A1) to[bend left=38] (N1);
+\draw[same] (B0) to[bend left=38] (A0);
+\draw[same] (B1) to[bend left=38] (N1);
+\draw[same] (N0) to[bend left=38] (B0);
+\draw[fwd] (N0) to[bend left=12] (B1);
+\draw[fwd] (N0) to[bend left=12] (N1);
+\node[badge] at (1.5,-0.85) {\#5 \;\textbar\; 80 terms};
+\end{tikzpicture}
+\end{minipage}%
+\begin{minipage}{0.32\textwidth}\centering
+\begin{tikzpicture}[>={Stealth[length=1.7mm]}, scale=0.95]
+\fill[sinkband, rounded corners=3pt] (-0.45,-0.45) rectangle (0.45,2.65);
+\fill[srcband, rounded corners=3pt] (2.55,-0.45) rectangle (3.45,2.65);
+\node[font=\tiny, text=black!55] at (0,2.85) {$t_1$};
+\node[font=\tiny, text=black!55] at (3,2.85) {$t_0$};
+\node[nuc] (N1) at (0.00,2.20) {$N$};
+\node[pion] (A1) at (0.00,1.10) {$\pi$};
+\node[pion] (B1) at (0.00,0.00) {$\pi$};
+\node[nuc] (N0) at (3.00,2.20) {$N$};
+\node[pion] (A0) at (3.00,1.10) {$\pi$};
+\node[pion] (B0) at (3.00,0.00) {$\pi$};
+\draw[fwd] (A0) to[bend left=12] (A1);
+\draw[same] (A1) to[bend left=38] (N1);
+\draw[fwd] (B0) to[bend left=12] (N1);
+\draw[bwd] (B1) to[bend left=12] (A0);
+\draw[same] (N0) to[bend left=38] (B0);
+\draw[fwd] (N0) to[bend left=12] (B1);
+\draw[fwd] (N0) to[bend left=12] (N1);
+\node[badge] at (1.5,-0.85) {\#6 \;\textbar\; 80 terms};
+\end{tikzpicture}
+\end{minipage}%
+\par\medskip\noindent
+\begin{minipage}{0.32\textwidth}\centering
+\begin{tikzpicture}[>={Stealth[length=1.7mm]}, scale=0.95]
+\fill[sinkband, rounded corners=3pt] (-0.45,-0.45) rectangle (0.45,2.65);
+\fill[srcband, rounded corners=3pt] (2.55,-0.45) rectangle (3.45,2.65);
+\node[font=\tiny, text=black!55] at (0,2.85) {$t_1$};
+\node[font=\tiny, text=black!55] at (3,2.85) {$t_0$};
+\node[nuc] (N1) at (0.00,2.20) {$N$};
+\node[pion] (A1) at (0.00,1.10) {$\pi$};
+\node[pion] (B1) at (0.00,0.00) {$\pi$};
+\node[nuc] (N0) at (3.00,2.20) {$N$};
+\node[pion] (A0) at (3.00,1.10) {$\pi$};
+\node[pion] (B0) at (3.00,0.00) {$\pi$};
+\draw[fwd] (A0) to[bend left=12] (A1);
+\draw[same] (A1) to[bend left=38] (N1);
+\draw[fwd] (B0) to[bend left=12] (N1);
+\draw[bwd] (B1) to[bend left=12] (B0);
+\draw[same] (N0) to[bend left=38] (A0);
+\draw[fwd] (N0) to[bend left=12] (B1);
+\draw[fwd] (N0) to[bend left=12] (N1);
+\node[badge] at (1.5,-0.85) {\#7 \;\textbar\; 80 terms};
+\end{tikzpicture}
+\end{minipage}%
+\begin{minipage}{0.32\textwidth}\centering
+\begin{tikzpicture}[>={Stealth[length=1.7mm]}, scale=0.95]
+\fill[sinkband, rounded corners=3pt] (-0.45,-0.45) rectangle (0.45,2.65);
+\fill[srcband, rounded corners=3pt] (2.55,-0.45) rectangle (3.45,2.65);
+\node[font=\tiny, text=black!55] at (0,2.85) {$t_1$};
+\node[font=\tiny, text=black!55] at (3,2.85) {$t_0$};
+\node[nuc] (N1) at (0.00,2.20) {$N$};
+\node[pion] (A1) at (0.00,1.10) {$\pi$};
+\node[pion] (B1) at (0.00,0.00) {$\pi$};
+\node[nuc] (N0) at (3.00,2.20) {$N$};
+\node[pion] (A0) at (3.00,1.10) {$\pi$};
+\node[pion] (B0) at (3.00,0.00) {$\pi$};
+\draw[same] (A0) to[bend left=38] (B0);
+\draw[bwd] (A1) to[bend left=12] (A0);
+\draw[fwd] (B0) to[bend left=12] (N1);
+\draw[same] (B1) to[bend left=38] (N1);
+\draw[fwd] (N0) to[bend left=12] (A1);
+\draw[fwd] (N0) to[bend left=12] (B1);
+\draw[fwd] (N0) to[bend left=12] (N1);
+\node[badge] at (1.5,-0.85) {\#8 \;\textbar\; 80 terms};
+\end{tikzpicture}
+\end{minipage}%
+\begin{minipage}{0.32\textwidth}\centering
+\begin{tikzpicture}[>={Stealth[length=1.7mm]}, scale=0.95]
+\fill[sinkband, rounded corners=3pt] (-0.45,-0.45) rectangle (0.45,2.65);
+\fill[srcband, rounded corners=3pt] (2.55,-0.45) rectangle (3.45,2.65);
+\node[font=\tiny, text=black!55] at (0,2.85) {$t_1$};
+\node[font=\tiny, text=black!55] at (3,2.85) {$t_0$};
+\node[nuc] (N1) at (0.00,2.20) {$N$};
+\node[pion] (A1) at (0.00,1.10) {$\pi$};
+\node[pion] (B1) at (0.00,0.00) {$\pi$};
+\node[nuc] (N0) at (3.00,2.20) {$N$};
+\node[pion] (A0) at (3.00,1.10) {$\pi$};
+\node[pion] (B0) at (3.00,0.00) {$\pi$};
+\draw[fwd] (A0) to[bend left=12] (N1);
+\draw[bwd] (A1) to[bend left=12] (A0);
+\draw[fwd] (B0) to[bend left=12] (N1);
+\draw[same] (B1) to[bend left=38] (A1);
+\draw[same] (N0) to[bend left=38] (B0);
+\draw[fwd] (N0) to[bend left=12] (B1);
+\draw[fwd] (N0) to[bend left=12] (N1);
+\node[badge] at (1.5,-0.85) {\#9 \;\textbar\; 80 terms};
+\end{tikzpicture}
+\end{minipage}%
+\par\medskip\noindent
+\begin{minipage}{0.32\textwidth}\centering
+\begin{tikzpicture}[>={Stealth[length=1.7mm]}, scale=0.95]
+\fill[sinkband, rounded corners=3pt] (-0.45,-0.45) rectangle (0.45,2.65);
+\fill[srcband, rounded corners=3pt] (2.55,-0.45) rectangle (3.45,2.65);
+\node[font=\tiny, text=black!55] at (0,2.85) {$t_1$};
+\node[font=\tiny, text=black!55] at (3,2.85) {$t_0$};
+\node[nuc] (N1) at (0.00,2.20) {$N$};
+\node[pion] (A1) at (0.00,1.10) {$\pi$};
+\node[pion] (B1) at (0.00,0.00) {$\pi$};
+\node[nuc] (N0) at (3.00,2.20) {$N$};
+\node[pion] (A0) at (3.00,1.10) {$\pi$};
+\node[pion] (B0) at (3.00,0.00) {$\pi$};
+\draw[same] (A0) to[bend left=38] (B0);
+\draw[same] (A1) to[bend left=38] (B1);
+\draw[fwd] (B0) to[bend left=12] (N1);
+\draw[same] (B1) to[bend left=38] (N1);
+\draw[same] (N0) to[bend left=38] (A0);
+\draw[fwd] (N0) to[bend left=12] (A1);
+\draw[fwd] (N0) to[bend left=12] (N1);
+\node[badge] at (1.5,-0.85) {\#10 \;\textbar\; 48 terms};
+\end{tikzpicture}
+\end{minipage}%
+\begin{minipage}{0.32\textwidth}\centering
+\begin{tikzpicture}[>={Stealth[length=1.7mm]}, scale=0.95]
+\fill[sinkband, rounded corners=3pt] (-0.45,-0.45) rectangle (0.45,2.65);
+\fill[srcband, rounded corners=3pt] (2.55,-0.45) rectangle (3.45,2.65);
+\node[font=\tiny, text=black!55] at (0,2.85) {$t_1$};
+\node[font=\tiny, text=black!55] at (3,2.85) {$t_0$};
+\node[nuc] (N1) at (0.00,2.20) {$N$};
+\node[pion] (A1) at (0.00,1.10) {$\pi$};
+\node[pion] (B1) at (0.00,0.00) {$\pi$};
+\node[nuc] (N0) at (3.00,2.20) {$N$};
+\node[pion] (A0) at (3.00,1.10) {$\pi$};
+\node[pion] (B0) at (3.00,0.00) {$\pi$};
+\draw[fwd] (A0) to[bend left=12] (A1);
+\draw[same] (A1) to[bend left=38] (N1);
+\draw[fwd] (B0) to[bend left=12] (B1);
+\draw[same] (B1) to[bend left=38] (N1);
+\draw[same] (N0) to[bend left=38] (A0);
+\draw[same] (N0) to[bend left=38] (B0);
+\draw[fwd] (N0) to[bend left=12] (N1);
+\node[badge] at (1.5,-0.85) {\#11 \;\textbar\; 40 terms};
+\end{tikzpicture}
+\end{minipage}%
+\begin{minipage}{0.32\textwidth}\centering
+\begin{tikzpicture}[>={Stealth[length=1.7mm]}, scale=0.95]
+\fill[sinkband, rounded corners=3pt] (-0.45,-0.45) rectangle (0.45,2.65);
+\fill[srcband, rounded corners=3pt] (2.55,-0.45) rectangle (3.45,2.65);
+\node[font=\tiny, text=black!55] at (0,2.85) {$t_1$};
+\node[font=\tiny, text=black!55] at (3,2.85) {$t_0$};
+\node[nuc] (N1) at (0.00,2.20) {$N$};
+\node[pion] (A1) at (0.00,1.10) {$\pi$};
+\node[pion] (B1) at (0.00,0.00) {$\pi$};
+\node[nuc] (N0) at (3.00,2.20) {$N$};
+\node[pion] (A0) at (3.00,1.10) {$\pi$};
+\node[pion] (B0) at (3.00,0.00) {$\pi$};
+\draw[same] (A0) to[bend left=38] (B0);
+\draw[same] (A1) to[bend left=38] (N1);
+\draw[fwd] (B0) to[bend left=12] (N1);
+\draw[same] (B1) to[bend left=38] (N1);
+\draw[same] (N0) to[bend left=38] (A0);
+\draw[fwd] (N0) to[bend left=12] (A1);
+\draw[fwd] (N0) to[bend left=12] (B1);
+\node[badge] at (1.5,-0.85) {\#12 \;\textbar\; 40 terms};
+\end{tikzpicture}
+\end{minipage}%
+\par\medskip\noindent
+\begin{minipage}{0.32\textwidth}\centering
+\begin{tikzpicture}[>={Stealth[length=1.7mm]}, scale=0.95]
+\fill[sinkband, rounded corners=3pt] (-0.45,-0.45) rectangle (0.45,2.65);
+\fill[srcband, rounded corners=3pt] (2.55,-0.45) rectangle (3.45,2.65);
+\node[font=\tiny, text=black!55] at (0,2.85) {$t_1$};
+\node[font=\tiny, text=black!55] at (3,2.85) {$t_0$};
+\node[nuc] (N1) at (0.00,2.20) {$N$};
+\node[pion] (A1) at (0.00,1.10) {$\pi$};
+\node[pion] (B1) at (0.00,0.00) {$\pi$};
+\node[nuc] (N0) at (3.00,2.20) {$N$};
+\node[pion] (A0) at (3.00,1.10) {$\pi$};
+\node[pion] (B0) at (3.00,0.00) {$\pi$};
+\draw[fwd] (A0) to[bend left=12] (N1);
+\draw[bwd] (A1) to[bend left=12] (A0);
+\draw[fwd] (B0) to[bend left=12] (N1);
+\draw[bwd] (B1) to[bend left=12] (B0);
+\draw[fwd] (N0) to[bend left=12] (A1);
+\draw[fwd] (N0) to[bend left=12] (B1);
+\draw[fwd] (N0) to[bend left=12] (N1);
+\node[badge] at (1.5,-0.85) {\#13 \;\textbar\; 40 terms};
+\end{tikzpicture}
+\end{minipage}%
+\begin{minipage}{0.32\textwidth}\centering
+\begin{tikzpicture}[>={Stealth[length=1.7mm]}, scale=0.95]
+\fill[sinkband, rounded corners=3pt] (-0.45,-0.45) rectangle (0.45,2.65);
+\fill[srcband, rounded corners=3pt] (2.55,-0.45) rectangle (3.45,2.65);
+\node[font=\tiny, text=black!55] at (0,2.85) {$t_1$};
+\node[font=\tiny, text=black!55] at (3,2.85) {$t_0$};
+\node[nuc] (N1) at (0.00,2.20) {$N$};
+\node[pion] (A1) at (0.00,1.10) {$\pi$};
+\node[pion] (B1) at (0.00,0.00) {$\pi$};
+\node[nuc] (N0) at (3.00,2.20) {$N$};
+\node[pion] (A0) at (3.00,1.10) {$\pi$};
+\node[pion] (B0) at (3.00,0.00) {$\pi$};
+\draw[fwd] (A0) to[bend left=12] (N1);
+\draw[same] (A1) to[bend left=38] (B1);
+\draw[fwd] (B0) to[bend left=12] (N1);
+\draw[same] (B1) to[bend left=38] (N1);
+\draw[same] (N0) to[bend left=38] (A0);
+\draw[fwd] (N0) to[bend left=12] (A1);
+\draw[same] (N0) to[bend left=38] (B0);
+\node[badge] at (1.5,-0.85) {\#14 \;\textbar\; 40 terms};
+\end{tikzpicture}
+\end{minipage}%
+\begin{minipage}{0.32\textwidth}\centering
+\begin{tikzpicture}[>={Stealth[length=1.7mm]}, scale=0.95]
+\fill[sinkband, rounded corners=3pt] (-0.45,-0.45) rectangle (0.45,2.65);
+\fill[srcband, rounded corners=3pt] (2.55,-0.45) rectangle (3.45,2.65);
+\node[font=\tiny, text=black!55] at (0,2.85) {$t_1$};
+\node[font=\tiny, text=black!55] at (3,2.85) {$t_0$};
+\node[nuc] (N1) at (0.00,2.20) {$N$};
+\node[pion] (A1) at (0.00,1.10) {$\pi$};
+\node[pion] (B1) at (0.00,0.00) {$\pi$};
+\node[nuc] (N0) at (3.00,2.20) {$N$};
+\node[pion] (A0) at (3.00,1.10) {$\pi$};
+\node[pion] (B0) at (3.00,0.00) {$\pi$};
+\draw[fwd] (A0) to[bend left=12] (A1);
+\draw[bwd] (A1) to[bend left=12] (B0);
+\draw[fwd] (B0) to[bend left=12] (B1);
+\draw[same] (B1) to[bend left=38] (N1);
+\draw[same] (N0) to[bend left=38] (A0);
+\draw[fwd] (N0) to[bend left=12] (N1);
+\draw[fwd] (N0) to[bend left=26] (N1);
+\node[badge] at (1.5,-0.85) {\#15 \;\textbar\; 24 terms};
+\end{tikzpicture}
+\end{minipage}%
+\par\medskip\noindent
+\begin{minipage}{0.32\textwidth}\centering
+\begin{tikzpicture}[>={Stealth[length=1.7mm]}, scale=0.95]
+\fill[sinkband, rounded corners=3pt] (-0.45,-0.45) rectangle (0.45,2.65);
+\fill[srcband, rounded corners=3pt] (2.55,-0.45) rectangle (3.45,2.65);
+\node[font=\tiny, text=black!55] at (0,2.85) {$t_1$};
+\node[font=\tiny, text=black!55] at (3,2.85) {$t_0$};
+\node[nuc] (N1) at (0.00,2.20) {$N$};
+\node[pion] (A1) at (0.00,1.10) {$\pi$};
+\node[pion] (B1) at (0.00,0.00) {$\pi$};
+\node[nuc] (N0) at (3.00,2.20) {$N$};
+\node[pion] (A0) at (3.00,1.10) {$\pi$};
+\node[pion] (B0) at (3.00,0.00) {$\pi$};
+\draw[fwd] (A0) to[bend left=12] (A1);
+\draw[bwd] (A1) to[bend left=12] (B0);
+\draw[fwd] (B0) to[bend left=12] (N1);
+\draw[bwd] (B1) to[bend left=12] (A0);
+\draw[fwd] (N0) to[bend left=12] (B1);
+\draw[fwd] (N0) to[bend left=12] (N1);
+\draw[fwd] (N0) to[bend left=26] (N1);
+\node[badge] at (1.5,-0.85) {\#16 \;\textbar\; 24 terms};
+\end{tikzpicture}
+\end{minipage}%
+\begin{minipage}{0.32\textwidth}\centering
+\begin{tikzpicture}[>={Stealth[length=1.7mm]}, scale=0.95]
+\fill[sinkband, rounded corners=3pt] (-0.45,-0.45) rectangle (0.45,2.65);
+\fill[srcband, rounded corners=3pt] (2.55,-0.45) rectangle (3.45,2.65);
+\node[font=\tiny, text=black!55] at (0,2.85) {$t_1$};
+\node[font=\tiny, text=black!55] at (3,2.85) {$t_0$};
+\node[nuc] (N1) at (0.00,2.20) {$N$};
+\node[pion] (A1) at (0.00,1.10) {$\pi$};
+\node[pion] (B1) at (0.00,0.00) {$\pi$};
+\node[nuc] (N0) at (3.00,2.20) {$N$};
+\node[pion] (A0) at (3.00,1.10) {$\pi$};
+\node[pion] (B0) at (3.00,0.00) {$\pi$};
+\draw[fwd] (A0) to[bend left=12] (A1);
+\draw[same] (A1) to[bend left=38] (B1);
+\draw[same] (B0) to[bend left=38] (A0);
+\draw[same] (B1) to[bend left=38] (N1);
+\draw[same] (N0) to[bend left=38] (B0);
+\draw[fwd] (N0) to[bend left=12] (N1);
+\draw[fwd] (N0) to[bend left=26] (N1);
+\node[badge] at (1.5,-0.85) {\#17 \;\textbar\; 24 terms};
+\end{tikzpicture}
+\end{minipage}%
+\begin{minipage}{0.32\textwidth}\centering
+\begin{tikzpicture}[>={Stealth[length=1.7mm]}, scale=0.95]
+\fill[sinkband, rounded corners=3pt] (-0.45,-0.45) rectangle (0.45,2.65);
+\fill[srcband, rounded corners=3pt] (2.55,-0.45) rectangle (3.45,2.65);
+\node[font=\tiny, text=black!55] at (0,2.85) {$t_1$};
+\node[font=\tiny, text=black!55] at (3,2.85) {$t_0$};
+\node[nuc] (N1) at (0.00,2.20) {$N$};
+\node[pion] (A1) at (0.00,1.10) {$\pi$};
+\node[pion] (B1) at (0.00,0.00) {$\pi$};
+\node[nuc] (N0) at (3.00,2.20) {$N$};
+\node[pion] (A0) at (3.00,1.10) {$\pi$};
+\node[pion] (B0) at (3.00,0.00) {$\pi$};
+\draw[fwd] (A0) to[bend left=12] (A1);
+\draw[same] (A1) to[bend left=38] (B1);
+\draw[fwd] (B0) to[bend left=12] (N1);
+\draw[bwd] (B1) to[bend left=12] (B0);
+\draw[same] (N0) to[bend left=38] (A0);
+\draw[fwd] (N0) to[bend left=12] (N1);
+\draw[fwd] (N0) to[bend left=26] (N1);
+\node[badge] at (1.5,-0.85) {\#18 \;\textbar\; 24 terms};
+\end{tikzpicture}
+\end{minipage}%
+\par\medskip\noindent
+\begin{minipage}{0.32\textwidth}\centering
+\begin{tikzpicture}[>={Stealth[length=1.7mm]}, scale=0.95]
+\fill[sinkband, rounded corners=3pt] (-0.45,-0.45) rectangle (0.45,2.65);
+\fill[srcband, rounded corners=3pt] (2.55,-0.45) rectangle (3.45,2.65);
+\node[font=\tiny, text=black!55] at (0,2.85) {$t_1$};
+\node[font=\tiny, text=black!55] at (3,2.85) {$t_0$};
+\node[nuc] (N1) at (0.00,2.20) {$N$};
+\node[pion] (A1) at (0.00,1.10) {$\pi$};
+\node[pion] (B1) at (0.00,0.00) {$\pi$};
+\node[nuc] (N0) at (3.00,2.20) {$N$};
+\node[pion] (A0) at (3.00,1.10) {$\pi$};
+\node[pion] (B0) at (3.00,0.00) {$\pi$};
+\draw[fwd] (A0) to[bend left=12] (A1);
+\draw[same] (A1) to[bend left=38] (N1);
+\draw[same] (B0) to[bend left=38] (A0);
+\draw[bwd] (B1) to[bend left=12] (B0);
+\draw[fwd] (N0) to[bend left=12] (B1);
+\draw[fwd] (N0) to[bend left=12] (N1);
+\draw[fwd] (N0) to[bend left=26] (N1);
+\node[badge] at (1.5,-0.85) {\#19 \;\textbar\; 24 terms};
+\end{tikzpicture}
+\end{minipage}%
+\begin{minipage}{0.32\textwidth}\centering
+\begin{tikzpicture}[>={Stealth[length=1.7mm]}, scale=0.95]
+\fill[sinkband, rounded corners=3pt] (-0.45,-0.45) rectangle (0.45,2.65);
+\fill[srcband, rounded corners=3pt] (2.55,-0.45) rectangle (3.45,2.65);
+\node[font=\tiny, text=black!55] at (0,2.85) {$t_1$};
+\node[font=\tiny, text=black!55] at (3,2.85) {$t_0$};
+\node[nuc] (N1) at (0.00,2.20) {$N$};
+\node[pion] (A1) at (0.00,1.10) {$\pi$};
+\node[pion] (B1) at (0.00,0.00) {$\pi$};
+\node[nuc] (N0) at (3.00,2.20) {$N$};
+\node[pion] (A0) at (3.00,1.10) {$\pi$};
+\node[pion] (B0) at (3.00,0.00) {$\pi$};
+\draw[same] (A0) to[bend left=38] (B0);
+\draw[bwd] (A1) to[bend left=12] (A0);
+\draw[fwd] (B0) to[bend left=12] (N1);
+\draw[same] (B1) to[bend left=38] (A1);
+\draw[fwd] (N0) to[bend left=12] (B1);
+\draw[fwd] (N0) to[bend left=12] (N1);
+\draw[fwd] (N0) to[bend left=26] (N1);
+\node[badge] at (1.5,-0.85) {\#20 \;\textbar\; 24 terms};
+\end{tikzpicture}
+\end{minipage}%
+\par
+\subsection*{Two pieces, both propagate from $t_0$ to $t_1$ (6 topologies)}
+\noindent
+\begin{minipage}{0.32\textwidth}\centering
+\begin{tikzpicture}[>={Stealth[length=1.7mm]}, scale=0.95]
+\fill[sinkband, rounded corners=3pt] (-0.45,-0.45) rectangle (0.45,2.65);
+\fill[srcband, rounded corners=3pt] (2.55,-0.45) rectangle (3.45,2.65);
+\node[font=\tiny, text=black!55] at (0,2.85) {$t_1$};
+\node[font=\tiny, text=black!55] at (3,2.85) {$t_0$};
+\node[nuc] (N1) at (0.00,2.20) {$N$};
+\node[pion] (A1) at (0.00,1.10) {$\pi$};
+\node[pion] (B1) at (0.00,0.00) {$\pi$};
+\node[nuc] (N0) at (3.00,2.20) {$N$};
+\node[pion] (A0) at (3.00,1.10) {$\pi$};
+\node[pion] (B0) at (3.00,0.00) {$\pi$};
+\draw[fwd] (A0) to[bend left=12] (A1);
+\draw[bwd] (A1) to[bend left=26] (A0);
+\draw[fwd] (B0) to[bend left=12] (N1);
+\draw[same] (B1) to[bend left=38] (N1);
+\draw[same] (N0) to[bend left=38] (B0);
+\draw[fwd] (N0) to[bend left=12] (B1);
+\draw[fwd] (N0) to[bend left=12] (N1);
+\node[badge] at (1.5,-0.85) {\#21 \;\textbar\; 80 terms};
+\end{tikzpicture}
+\end{minipage}%
+\begin{minipage}{0.32\textwidth}\centering
+\begin{tikzpicture}[>={Stealth[length=1.7mm]}, scale=0.95]
+\fill[sinkband, rounded corners=3pt] (-0.45,-0.45) rectangle (0.45,2.65);
+\fill[srcband, rounded corners=3pt] (2.55,-0.45) rectangle (3.45,2.65);
+\node[font=\tiny, text=black!55] at (0,2.85) {$t_1$};
+\node[font=\tiny, text=black!55] at (3,2.85) {$t_0$};
+\node[nuc] (N1) at (0.00,2.20) {$N$};
+\node[pion] (A1) at (0.00,1.10) {$\pi$};
+\node[pion] (B1) at (0.00,0.00) {$\pi$};
+\node[nuc] (N0) at (3.00,2.20) {$N$};
+\node[pion] (A0) at (3.00,1.10) {$\pi$};
+\node[pion] (B0) at (3.00,0.00) {$\pi$};
+\draw[fwd] (A0) to[bend left=12] (A1);
+\draw[bwd] (A1) to[bend left=26] (A0);
+\draw[fwd] (B0) to[bend left=12] (B1);
+\draw[same] (B1) to[bend left=38] (N1);
+\draw[same] (N0) to[bend left=38] (B0);
+\draw[fwd] (N0) to[bend left=12] (N1);
+\draw[fwd] (N0) to[bend left=26] (N1);
+\node[badge] at (1.5,-0.85) {\#22 \;\textbar\; 24 terms};
+\end{tikzpicture}
+\end{minipage}%
+\begin{minipage}{0.32\textwidth}\centering
+\begin{tikzpicture}[>={Stealth[length=1.7mm]}, scale=0.95]
+\fill[sinkband, rounded corners=3pt] (-0.45,-0.45) rectangle (0.45,2.65);
+\fill[srcband, rounded corners=3pt] (2.55,-0.45) rectangle (3.45,2.65);
+\node[font=\tiny, text=black!55] at (0,2.85) {$t_1$};
+\node[font=\tiny, text=black!55] at (3,2.85) {$t_0$};
+\node[nuc] (N1) at (0.00,2.20) {$N$};
+\node[pion] (A1) at (0.00,1.10) {$\pi$};
+\node[pion] (B1) at (0.00,0.00) {$\pi$};
+\node[nuc] (N0) at (3.00,2.20) {$N$};
+\node[pion] (A0) at (3.00,1.10) {$\pi$};
+\node[pion] (B0) at (3.00,0.00) {$\pi$};
+\draw[fwd] (A0) to[bend left=12] (A1);
+\draw[bwd] (A1) to[bend left=26] (A0);
+\draw[fwd] (B0) to[bend left=12] (N1);
+\draw[bwd] (B1) to[bend left=12] (B0);
+\draw[fwd] (N0) to[bend left=12] (B1);
+\draw[fwd] (N0) to[bend left=12] (N1);
+\draw[fwd] (N0) to[bend left=26] (N1);
+\node[badge] at (1.5,-0.85) {\#23 \;\textbar\; 24 terms};
+\end{tikzpicture}
+\end{minipage}%
+\par\medskip\noindent
+\begin{minipage}{0.32\textwidth}\centering
+\begin{tikzpicture}[>={Stealth[length=1.7mm]}, scale=0.95]
+\fill[sinkband, rounded corners=3pt] (-0.45,-0.45) rectangle (0.45,2.65);
+\fill[srcband, rounded corners=3pt] (2.55,-0.45) rectangle (3.45,2.65);
+\node[font=\tiny, text=black!55] at (0,2.85) {$t_1$};
+\node[font=\tiny, text=black!55] at (3,2.85) {$t_0$};
+\node[nuc] (N1) at (0.00,2.20) {$N$};
+\node[pion] (A1) at (0.00,1.10) {$\pi$};
+\node[pion] (B1) at (0.00,0.00) {$\pi$};
+\node[nuc] (N0) at (3.00,2.20) {$N$};
+\node[pion] (A0) at (3.00,1.10) {$\pi$};
+\node[pion] (B0) at (3.00,0.00) {$\pi$};
+\draw[fwd] (A0) to[bend left=12] (A1);
+\draw[same] (A1) to[bend left=38] (B1);
+\draw[same] (B0) to[bend left=38] (A0);
+\draw[bwd] (B1) to[bend left=12] (B0);
+\draw[fwd] (N0) to[bend left=12] (N1);
+\draw[fwd] (N0) to[bend left=26] (N1);
+\draw[fwd] (N0) to[bend left=40] (N1);
+\node[badge] at (1.5,-0.85) {\#24 \;\textbar\; 8 terms};
+\end{tikzpicture}
+\end{minipage}%
+\begin{minipage}{0.32\textwidth}\centering
+\begin{tikzpicture}[>={Stealth[length=1.7mm]}, scale=0.95]
+\fill[sinkband, rounded corners=3pt] (-0.45,-0.45) rectangle (0.45,2.65);
+\fill[srcband, rounded corners=3pt] (2.55,-0.45) rectangle (3.45,2.65);
+\node[font=\tiny, text=black!55] at (0,2.85) {$t_1$};
+\node[font=\tiny, text=black!55] at (3,2.85) {$t_0$};
+\node[nuc] (N1) at (0.00,2.20) {$N$};
+\node[pion] (A1) at (0.00,1.10) {$\pi$};
+\node[pion] (B1) at (0.00,0.00) {$\pi$};
+\node[nuc] (N0) at (3.00,2.20) {$N$};
+\node[pion] (A0) at (3.00,1.10) {$\pi$};
+\node[pion] (B0) at (3.00,0.00) {$\pi$};
+\draw[fwd] (A0) to[bend left=12] (A1);
+\draw[bwd] (A1) to[bend left=26] (A0);
+\draw[fwd] (B0) to[bend left=12] (B1);
+\draw[bwd] (B1) to[bend left=26] (B0);
+\draw[fwd] (N0) to[bend left=12] (N1);
+\draw[fwd] (N0) to[bend left=26] (N1);
+\draw[fwd] (N0) to[bend left=40] (N1);
+\node[badge] at (1.5,-0.85) {\#25 \;\textbar\; 4 terms};
+\end{tikzpicture}
+\end{minipage}%
+\begin{minipage}{0.32\textwidth}\centering
+\begin{tikzpicture}[>={Stealth[length=1.7mm]}, scale=0.95]
+\fill[sinkband, rounded corners=3pt] (-0.45,-0.45) rectangle (0.45,2.65);
+\fill[srcband, rounded corners=3pt] (2.55,-0.45) rectangle (3.45,2.65);
+\node[font=\tiny, text=black!55] at (0,2.85) {$t_1$};
+\node[font=\tiny, text=black!55] at (3,2.85) {$t_0$};
+\node[nuc] (N1) at (0.00,2.20) {$N$};
+\node[pion] (A1) at (0.00,1.10) {$\pi$};
+\node[pion] (B1) at (0.00,0.00) {$\pi$};
+\node[nuc] (N0) at (3.00,2.20) {$N$};
+\node[pion] (A0) at (3.00,1.10) {$\pi$};
+\node[pion] (B0) at (3.00,0.00) {$\pi$};
+\draw[fwd] (A0) to[bend left=12] (A1);
+\draw[bwd] (A1) to[bend left=12] (B0);
+\draw[fwd] (B0) to[bend left=12] (B1);
+\draw[bwd] (B1) to[bend left=12] (A0);
+\draw[fwd] (N0) to[bend left=12] (N1);
+\draw[fwd] (N0) to[bend left=26] (N1);
+\draw[fwd] (N0) to[bend left=40] (N1);
+\node[badge] at (1.5,-0.85) {\#26 \;\textbar\; 4 terms};
+\end{tikzpicture}
+\end{minipage}%
+\par\medskip\noindent
+\par
+\subsection*{One vacuum bubble (a $\sigma$ loop inside one time slice) (4 topologies)}
+\noindent
+\begin{minipage}{0.32\textwidth}\centering
+\begin{tikzpicture}[>={Stealth[length=1.7mm]}, scale=0.95]
+\fill[sinkband, rounded corners=3pt] (-0.45,-0.45) rectangle (0.45,2.65);
+\fill[srcband, rounded corners=3pt] (2.55,-0.45) rectangle (3.45,2.65);
+\node[font=\tiny, text=black!55] at (0,2.85) {$t_1$};
+\node[font=\tiny, text=black!55] at (3,2.85) {$t_0$};
+\node[nuc] (N1) at (0.00,2.20) {$N$};
+\node[pion] (A1) at (0.00,1.10) {$\pi$};
+\node[pion] (B1) at (0.00,0.00) {$\pi$};
+\node[nuc] (N0) at (3.00,2.20) {$N$};
+\node[pion] (A0) at (3.00,1.10) {$\pi$};
+\node[pion] (B0) at (3.00,0.00) {$\pi$};
+\draw[same] (A0) to[bend left=38] (B0);
+\draw[same] (A1) to[bend left=38] (N1);
+\draw[same] (B0) to[bend left=52] (A0);
+\draw[same] (B1) to[bend left=38] (N1);
+\draw[fwd] (N0) to[bend left=12] (A1);
+\draw[fwd] (N0) to[bend left=12] (B1);
+\draw[fwd] (N0) to[bend left=12] (N1);
+\node[badge] at (1.5,-0.85) {\#27 \;\textbar\; 20 terms};
+\end{tikzpicture}
+\end{minipage}%
+\begin{minipage}{0.32\textwidth}\centering
+\begin{tikzpicture}[>={Stealth[length=1.7mm]}, scale=0.95]
+\fill[sinkband, rounded corners=3pt] (-0.45,-0.45) rectangle (0.45,2.65);
+\fill[srcband, rounded corners=3pt] (2.55,-0.45) rectangle (3.45,2.65);
+\node[font=\tiny, text=black!55] at (0,2.85) {$t_1$};
+\node[font=\tiny, text=black!55] at (3,2.85) {$t_0$};
+\node[nuc] (N1) at (0.00,2.20) {$N$};
+\node[pion] (A1) at (0.00,1.10) {$\pi$};
+\node[pion] (B1) at (0.00,0.00) {$\pi$};
+\node[nuc] (N0) at (3.00,2.20) {$N$};
+\node[pion] (A0) at (3.00,1.10) {$\pi$};
+\node[pion] (B0) at (3.00,0.00) {$\pi$};
+\draw[fwd] (A0) to[bend left=12] (N1);
+\draw[same] (A1) to[bend left=38] (B1);
+\draw[fwd] (B0) to[bend left=12] (N1);
+\draw[same] (B1) to[bend left=52] (A1);
+\draw[same] (N0) to[bend left=38] (A0);
+\draw[same] (N0) to[bend left=38] (B0);
+\draw[fwd] (N0) to[bend left=12] (N1);
+\node[badge] at (1.5,-0.85) {\#28 \;\textbar\; 20 terms};
+\end{tikzpicture}
+\end{minipage}%
+\begin{minipage}{0.32\textwidth}\centering
+\begin{tikzpicture}[>={Stealth[length=1.7mm]}, scale=0.95]
+\fill[sinkband, rounded corners=3pt] (-0.45,-0.45) rectangle (0.45,2.65);
+\fill[srcband, rounded corners=3pt] (2.55,-0.45) rectangle (3.45,2.65);
+\node[font=\tiny, text=black!55] at (0,2.85) {$t_1$};
+\node[font=\tiny, text=black!55] at (3,2.85) {$t_0$};
+\node[nuc] (N1) at (0.00,2.20) {$N$};
+\node[pion] (A1) at (0.00,1.10) {$\pi$};
+\node[pion] (B1) at (0.00,0.00) {$\pi$};
+\node[nuc] (N0) at (3.00,2.20) {$N$};
+\node[pion] (A0) at (3.00,1.10) {$\pi$};
+\node[pion] (B0) at (3.00,0.00) {$\pi$};
+\draw[same] (A0) to[bend left=38] (B0);
+\draw[same] (A1) to[bend left=38] (B1);
+\draw[same] (B0) to[bend left=52] (A0);
+\draw[same] (B1) to[bend left=38] (N1);
+\draw[fwd] (N0) to[bend left=12] (A1);
+\draw[fwd] (N0) to[bend left=12] (N1);
+\draw[fwd] (N0) to[bend left=26] (N1);
+\node[badge] at (1.5,-0.85) {\#29 \;\textbar\; 12 terms};
+\end{tikzpicture}
+\end{minipage}%
+\par\medskip\noindent
+\begin{minipage}{0.32\textwidth}\centering
+\begin{tikzpicture}[>={Stealth[length=1.7mm]}, scale=0.95]
+\fill[sinkband, rounded corners=3pt] (-0.45,-0.45) rectangle (0.45,2.65);
+\fill[srcband, rounded corners=3pt] (2.55,-0.45) rectangle (3.45,2.65);
+\node[font=\tiny, text=black!55] at (0,2.85) {$t_1$};
+\node[font=\tiny, text=black!55] at (3,2.85) {$t_0$};
+\node[nuc] (N1) at (0.00,2.20) {$N$};
+\node[pion] (A1) at (0.00,1.10) {$\pi$};
+\node[pion] (B1) at (0.00,0.00) {$\pi$};
+\node[nuc] (N0) at (3.00,2.20) {$N$};
+\node[pion] (A0) at (3.00,1.10) {$\pi$};
+\node[pion] (B0) at (3.00,0.00) {$\pi$};
+\draw[same] (A0) to[bend left=38] (B0);
+\draw[same] (A1) to[bend left=38] (B1);
+\draw[fwd] (B0) to[bend left=12] (N1);
+\draw[same] (B1) to[bend left=52] (A1);
+\draw[same] (N0) to[bend left=38] (A0);
+\draw[fwd] (N0) to[bend left=12] (N1);
+\draw[fwd] (N0) to[bend left=26] (N1);
+\node[badge] at (1.5,-0.85) {\#30 \;\textbar\; 12 terms};
+\end{tikzpicture}
+\end{minipage}%
+\par
+\subsection*{Two vacuum bubbles ($\langle\sigma\rangle\langle\sigma\rangle\, C_N$) (1 topology)}
+\noindent
+\begin{minipage}{0.32\textwidth}\centering
+\begin{tikzpicture}[>={Stealth[length=1.7mm]}, scale=0.95]
+\fill[sinkband, rounded corners=3pt] (-0.45,-0.45) rectangle (0.45,2.65);
+\fill[srcband, rounded corners=3pt] (2.55,-0.45) rectangle (3.45,2.65);
+\node[font=\tiny, text=black!55] at (0,2.85) {$t_1$};
+\node[font=\tiny, text=black!55] at (3,2.85) {$t_0$};
+\node[nuc] (N1) at (0.00,2.20) {$N$};
+\node[pion] (A1) at (0.00,1.10) {$\pi$};
+\node[pion] (B1) at (0.00,0.00) {$\pi$};
+\node[nuc] (N0) at (3.00,2.20) {$N$};
+\node[pion] (A0) at (3.00,1.10) {$\pi$};
+\node[pion] (B0) at (3.00,0.00) {$\pi$};
+\draw[same] (A0) to[bend left=38] (B0);
+\draw[same] (A1) to[bend left=38] (B1);
+\draw[same] (B0) to[bend left=52] (A0);
+\draw[same] (B1) to[bend left=52] (A1);
+\draw[fwd] (N0) to[bend left=12] (N1);
+\draw[fwd] (N0) to[bend left=26] (N1);
+\draw[fwd] (N0) to[bend left=40] (N1);
+\node[badge] at (1.5,-0.85) {\#31 \;\textbar\; 2 terms};
+\end{tikzpicture}
+\end{minipage}%
+\end{document}

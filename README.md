@@ -1,0 +1,107 @@
+# DistillWick
+
+Wick contractions in Mathematica, exported as einsum strings for lattice QCD correlators computed with
+distillation.
+
+You write hadron operators with quark fields, gamma-matrix insertions, the Levi-Civita symbol and the color delta.
+DistillWick
+
+1. computes all Wick contractions, with the Grassmann signs;
+2. optionally merges the terms that are equal for degenerate light quarks (`m_u = m_d`);
+3. writes every term as an einsum string over distillation blocks (baryon block Φ = VVV, meson block φ = VDV,
+   perambulators τ) and Γ matrices;
+4. groups the terms by their perambulator blocks and writes a Julia file with the strings, coefficients and
+   argument names.
+
+The strings are meant for [OMEinsum.jl](https://github.com/under-Peter/OMEinsum.jl); they work unchanged with
+Python's [opt_einsum](https://github.com/dgasmith/opt_einsum) or `numpy.einsum`. DistillWick only produces the
+strings; loading the data and running the contractions is left to your own code.
+
+## Requirements
+
+Mathematica / Wolfram (tested with 13.3 and 15.0) or `wolframscript`. No other packages.
+
+## Quick start
+
+```mathematica
+Get["/path/to/DistillWick/DistillWick.wl", CharacterEncoding -> "UTF8"];
+
+(* proton P = eps_abc u_a (u_b Γ1 d_c) at the sink t1 and its conjugate at the source t0 *)
+protonSink = Eps[a, b, c] Gam[1, β, γ] *
+  Quark[u, α, a, t1] ** Quark[u, β, b, t1] ** Quark[d, γ, c, t1];
+protonSource = Eps[d, e, f] GamBar[1, ζ, η] *
+  AntiQuark[d, ζ, f, t0] ** AntiQuark[u, η, e, t0] ** AntiQuark[u, κ, d, t0];
+
+terms = WickContract[protonSink ** protonSource];     (* 2 Wick terms, opposite signs *)
+
+exported = ExportEinsum[terms, {α, κ, y, z}, "TimeLabels" -> {t1 -> "sk", t0 -> "so"}];
+(* coefficients -1, +1 and the strings
+   "abcy,αηae,βκbd,γζcf,defz,βγ,ζη->ακyz", "abcy,ακad,βηbe,γζcf,defz,βγ,ζη->ακyz"
+   y, z: sink and source momentum *)
+
+WriteJulia["proton_contractions.jl", "proton", exported];
+```
+
+The files must be read as UTF-8 (`CharacterEncoding -> "UTF8"`) because of the Greek index letters.
+
+## Functions
+
+| Function | Purpose |
+|---|---|
+| `Quark`, `AntiQuark`, `**` | quark fields (flavor, spin, color, time) and their Grassmann product |
+| `Gam`, `GamBar`, `Eps`, `DD` | Γ insertions, their conjugates γ4 Γ† γ4, Levi-Civita symbol, meson color delta |
+| `WickContract[expr]` | list of `WickTerm[coef, factors, propagators]`, one per Wick term |
+| `MergeIsospin[terms]` | `m_u = m_d`: u, d → q, equal terms added, zeros dropped |
+| `GroupWickTerms[terms]` | terms grouped by propagator type (flavor and times) |
+| `ExportEinsum[terms, out, "TimeLabels" -> ...]` | einsum string, coefficient and argument names of every term |
+| `GroupTerms[exported]` | groups with a common argument list |
+| `WriteJulia[file, name, exported]` | Julia file with `name_contr1`, `name_coef1`, `name_args1`, ... |
+| `DistillTable`, `DistillForm` | notebook display in the distillation notation |
+
+The conventions (field order, conjugation rule, index rules, propagator, export) are in
+[`docs/conventions.md`](docs/conventions.md).
+
+## Examples
+
+| Script (`examples/`) | Correlator | Wick terms |
+|---|---|---|
+| `piN.wl`, `run_piN.wl` | πN → πN | 12 |
+| `Delta_piN.wl` | πN → Δ, Δ → πN | 6 each |
+| `run_pipipi.wl` | π⁺π⁺π⁺ → π⁺π⁺π⁺ | 36 |
+| `run_sigmaN.wl` | σN → σN (Roper channel, I = 1/2) | 6624 → 1378 after `MergeIsospin` |
+| `run_piDelta.wl` | πΔ and ππN, I = 5/2 (2 × 2 matrix) | 24, 48, 144 |
+
+The exported Julia files are in `examples/output/`.
+
+## Tests
+
+```sh
+wolframscript -code 'Get["/path/to/DistillWick/tests.wl", CharacterEncoding -> "UTF8"]'
+```
+
+The last line is `23 of 23 tests passed.`
+
+## Validation
+
+- πN → πN and πN → Δ: every term agrees with a hand-written production code, including the signs; on lattice
+  data the exported πN strings reproduce the production result to a relative difference of 10⁻¹⁶.
+- π⁺π⁺π⁺, pπ⁺, pπ⁺π⁺, pπ⁺π⁻, (ππ)_{I=0}, πΔ and σN: the same diagrams (hadron-level graphs, with equal weights
+  where compared) as the reference set of [PyTorTractor](https://github.com/Herzallah15/PyTorTractor).
+
+## Documentation
+
+- [`docs/tutorial.pdf`](docs/tutorial.pdf): tutorial with all conventions and worked examples
+  (source in `tutorial/`).
+- [`docs/slides.pdf`](docs/slides.pdf): short presentation.
+- `figures/`: quark-line diagrams; `tools/`: the Python scripts that draw them.
+
+## References
+
+- M. Peardon *et al.*, Phys. Rev. D **80**, 054506 (2009), [arXiv:0905.2160](https://arxiv.org/abs/0905.2160)
+  (distillation).
+- C. Morningstar *et al.*, Phys. Rev. D **83**, 114505 (2011), [arXiv:1104.3870](https://arxiv.org/abs/1104.3870)
+  (stochastic LapH).
+
+## License
+
+MIT, see [`LICENSE`](LICENSE).

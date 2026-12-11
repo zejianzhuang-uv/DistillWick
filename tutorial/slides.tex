@@ -1,0 +1,368 @@
+% DistillWick tutorial slides (4:3). Compile with pdflatex or latexmk, twice.
+% The author's university theme (uvtheme) is used if its files are present; it is not part of
+% the public repository, and without it the slides compile with the default beamer theme.
+\documentclass{beamer}
+\IfFileExists{beamerthemeuvtheme.sty}{%
+  \usetheme{uvtheme}
+  \usecolortheme{uvcolor1}
+}{%
+  \usetheme{default}
+  \newcommand{\event}[1]{}
+  \newcommand{\titleframe}{\begin{frame}\titlepage\end{frame}}
+  \newcommand{\thankyouframe}{\begin{frame}\centering\Large Thank you!\end{frame}}
+}
+\graphicspath{{uv_logo/}{../figures/}}   % uv_logo/: only with the university theme
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{booktabs}
+\input{dwlistings}
+\lstset{basicstyle=\ttfamily\scriptsize}
+
+\title{DistillWick}
+\subtitle{Wick contractions in Mathematica,\\ exported as OMEinsum strings for distillation}
+\event{DistillWick tutorial}
+
+\begin{document}
+
+\titleframe
+
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+% ============================================================================
+\section{Motivation}
+\begin{frame}{Why a generator?}
+  \begin{itemize}
+    \item The GPU contraction code takes one \texttt{OMEinsum} string per Wick term,
+          \\ e.g.\ $\pi N\to\pi N$: 12 strings, written by hand.
+    \item Writing strings and signs by hand
+      \begin{itemize}
+        \item does not scale: $\pi\pi N$, $NN$, three hadrons, \dots
+        \item is error prone: the hand-written $\Delta\to\pi N$ had the wrong sign.
+      \end{itemize}
+    \item \alert{DistillWick}: write the operators, get the Wick terms and the Julia file.
+  \end{itemize}
+  \begin{block}{Pipeline}
+    operators (Mathematica) $\rightarrow$ \texttt{WickContract} $\rightarrow$
+    \texttt{ExportEinsum} $\rightarrow$ \texttt{WriteJulia} $\rightarrow$ GPU code (Julia)
+  \end{block}
+  \small Offline, on a laptop. The cluster only reads the exported \texttt{.jl} file.
+\end{frame}
+
+% ============================================================================
+\section{Conventions}
+\begin{frame}{Fields and factors}
+  \centering\small
+  \begin{tabular}{@{}ll@{}}
+    \toprule
+    Mathematica & Meaning \\
+    \midrule
+    \texttt{Quark[f, s, c, t]} & $q^{f,c}_s(t)$: flavor, spin, color, time \\
+    \texttt{AntiQuark[f, s, c, t]} & $\bar q^{f,c}_s(t)$ \\
+    \texttt{**} & Grassmann product, order as written \\
+    \texttt{Gam[i, s1, s2]} & $(\Gamma_i)_{s_1s_2}$ \\
+    \texttt{GamBar[i, s1, s2]} & $(\bar\Gamma_i)_{s_1s_2}$, $\bar\Gamma = \gamma_4\Gamma^\dagger\gamma_4$ \\
+    \texttt{Eps[a, b, c]} & $\varepsilon_{abc}$ of a baryon \\
+    \texttt{DD[a, b]} & color $\delta_{ab}$ of a meson (antiquark, quark) \\
+    \bottomrule
+  \end{tabular}
+  \vspace{6pt}
+  \begin{itemize}\small
+    \item Every index is named by the user, one character, never renamed.
+    \item $\Gamma$ matrices stay symbolic; numbers are passed in Julia.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}[fragile]{Operators and the conjugation rule}
+  Proton $P = \varepsilon_{abc}\,u_a\,(u_b^T\Gamma_1 d_c)$:
+\begin{lstlisting}[style=wl, basicstyle=\ttfamily\tiny]
+P[α_, t_] := Eps[a, b, c] Gam[1, β, γ] *
+    Quark[u, α, a, t] ** Quark[u, β, b, t] ** Quark[d, γ, c, t]
+PBar[α_, t_] := Eps[d, e, f] GamBar[1, ζ, η] *
+    AntiQuark[d, ζ, f, t] ** AntiQuark[u, η, e, t] ** AntiQuark[u, α, d, t]
+\end{lstlisting}
+  $\bar O = O^\dagger\gamma_4$ in three steps:
+  \begin{enumerate}\small
+    \item reverse the order of the fields;
+    \item quark $\leftrightarrow$ antiquark;
+    \item $\Gamma_i\to\bar\Gamma_i$ with its two indices swapped.
+  \end{enumerate}
+  \small Same rule for every operator $\Rightarrow$ consistent relative signs in a correlation matrix.
+\end{frame}
+
+\begin{frame}{The propagator}
+  \[
+    S^{f,\,ag}_{\alpha\eta}(t_q\leftarrow t_{\bar q})
+    = \langle q^{f,a}_\alpha(t_q)\,\bar q^{f,g}_\eta(t_{\bar q})\rangle
+  \]
+  \centering
+  \includegraphics[width=\textwidth]{propagator_cases}
+  \small $q$ end first, $\bar q$ end second; the arrow points from $\bar q$ to $q$.
+\end{frame}
+
+% ============================================================================
+\section{Wick contraction}
+\begin{frame}[fragile]{\texttt{WickContract}}
+\begin{lstlisting}[style=wl]
+WickContract[P[α, t1] ** PBar[κ, t0]]
+\end{lstlisting}
+  returns one \texttt{WickTerm[coef, factors, propagators]} per Wick pairing:
+  \[
+  \begin{aligned}
+    +1\;&\varepsilon_{abc}(\Gamma_1)_{\beta\gamma}\,\varepsilon_{def}(\bar\Gamma_1)_{\zeta\eta}\;
+    S^{u,ad}_{\alpha\kappa}\,S^{u,be}_{\beta\eta}\,S^{d,cf}_{\gamma\zeta}\\
+    -1\;&\varepsilon_{abc}(\Gamma_1)_{\beta\gamma}\,\varepsilon_{def}(\bar\Gamma_1)_{\zeta\eta}\;
+    S^{u,ae}_{\alpha\eta}\,S^{u,bd}_{\beta\kappa}\,S^{d,cf}_{\gamma\zeta}
+  \end{aligned}
+  \qquad (t_1\leftarrow t_0)
+  \]
+  \begin{itemize}\small
+    \item Pairings: permutations of the antiquarks, flavor by flavor.
+    \item Sign: signature of the flattened (quark, antiquark) position list.
+    \item No term is merged or dropped.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}[fragile]{$\pi N\to\pi N$ and grouping}
+\begin{lstlisting}[style=wl, basicstyle=\ttfamily\tiny]
+terms  = WickContract[protonSink ** pionSink ** pionSource ** protonSource];
+groups = GroupWickTerms[terms];
+\end{lstlisting}
+  \centering
+  \includegraphics[width=\textwidth,height=0.62\textheight,keepaspectratio]{piN_groups}\\[2pt]
+  \small 12 terms, 2 groups: $d$ inside one time slice, or across.
+\end{frame}
+
+% ============================================================================
+\section{Export to OMEinsum}
+\begin{frame}{Distillation objects and our notation}
+  \footnotesize
+  \vspace{-8pt}
+  \begin{align*}
+    \Phi^{ijk}_{\vec p}(t) &= \textstyle\sum_{\vec x} e^{-i\vec p\cdot\vec x}\,\varepsilon_{abc}\,
+       V_i(\vec x,a)\,V_j(\vec x,b)\,V_k(\vec x,c) && \text{baryon block}\\
+    \phi^{ij}_{\vec p}(t) &= \textstyle\sum_{\vec x} V_i^\dagger(\vec x)\,e^{-i\vec p\cdot\vec x}\,V_j(\vec x)
+       && \text{meson block}\\
+    \tau^{f}_{\alpha\beta,ij}(t'\leftarrow t) &= V_i^\dagger(t')\,M_f^{-1}(t',t)_{\alpha\beta}\,V_j(t)
+       && \text{perambulator}
+  \end{align*}
+  \vspace{-6pt}
+  \centering\scriptsize
+  \begin{tabular}{@{}llll@{}}
+    \toprule
+    Ours (code) & Peardon 2009 & Morningstar 2011 & Difference \\
+    \midrule
+    $\Phi$ (\texttt{vvv\_sk}) & $\Phi^{(i,j,k)}_{\alpha_1\alpha_2\alpha_3}$, Eq.~18 & $\mathcal B$, Eq.~23 & no spin, explicit $\vec p$ \\
+    $\phi$ (\texttt{vdv\_sk}) & $\Phi^A_{\alpha\beta}$, Eq.~12 & $\mathcal M$, Eq.~32 & no $\Gamma$, no displacement \\
+    $\tau$ (\texttt{u\_sosk}) & $\tau_{\alpha\beta}(t',t)$, Eq.~13 & $\mathcal Q$, Eq.~9 & 2011: stochastic, diluted \\
+    \bottomrule
+  \end{tabular}
+
+  \vspace{6pt}
+  \raggedright\tiny
+  $\Phi$, $\phi$ = the arrays \texttt{VVV}, \texttt{VDV} of our code (short names for display).\\
+  M.~Peardon \emph{et al.}, \href{https://doi.org/10.1103/PhysRevD.80.054506}{PRD \textbf{80}, 054506 (2009)}: exact distillation, as in our code.\\
+  C.~Morningstar \emph{et al.}, \href{https://doi.org/10.1103/PhysRevD.83.114505}{PRD \textbf{83}, 114505 (2011)}: stochastic LapH.
+\end{frame}
+
+\begin{frame}[fragile]{\texttt{ExportEinsum}}
+\begin{lstlisting}[style=wl]
+exported = ExportEinsum[terms, {α, ζ, y, z},
+  "TimeLabels" -> {t1 -> "sk", t0 -> "so"}];
+\end{lstlisting}
+  \centering\scriptsize
+  \begin{tabular}{@{}lll@{}}
+    \toprule
+    Factor & einsum & Julia argument \\
+    \midrule
+    \texttt{Eps[a,b,c]}, sink & \texttt{abcy} & \texttt{vvv\_sk} \\
+    \texttt{DD[d,e]}, sink & \texttt{dey} & \texttt{vdv\_sk} \\
+    \texttt{Eps[f,g,h]}, source & \texttt{fghz} & \texttt{vvv\_so} $=\Phi^*$ \\
+    \texttt{DD[i,j]}, source & \texttt{ijz} & \texttt{vdv\_so} $=\phi^\dagger$ \\
+    \texttt{Prop[u,\{$\alpha$,$\iota$\},\{a,i\},\{t1,t0\}]} & \texttt{$\alpha\iota$ai} & \texttt{u\_sosk} \\
+    \texttt{Gam[1,$\beta$,$\gamma$]}, \texttt{GamBar[1,$\theta$,$\eta$]} & \texttt{$\beta\gamma$}, \texttt{$\theta\eta$} & \texttt{Gam1}, \texttt{GamBar1} \\
+    \bottomrule
+  \end{tabular}
+  \vspace{4pt}
+  \begin{itemize}\scriptsize
+    \item Block letters = letters of \texttt{Eps}/\texttt{DD} + momentum letter:
+          \texttt{y} at the sink, \texttt{z} at the source, only if it is an output index
+          ($\Delta$ at $P=0$: no \texttt{y} in the output $\to$ \texttt{abc}).
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Showing the result: \texttt{DistillTable}}
+  \centering
+  \includegraphics[width=0.92\textwidth]{distill_table}\\[2pt]
+  \begin{itemize}\scriptsize
+    \item Header: each tensor once, with momentum letter and time slices (same for the whole group).
+    \item Row: one Wick term = coefficient + index letters; for $\tau$: spins, then eigenvectors.
+    \item First row: $-\Phi^{abc}_y\,\phi^{de}_y\,\tau^u_{\alpha\iota,ai}\cdots(\bar\Gamma_1)_{\theta\eta}$.
+          Display only; the strings are unchanged.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}[fragile]{\texttt{WriteJulia}}
+\begin{lstlisting}[style=wl]
+WriteJulia["piN_contractions.jl", "pn", exported];
+\end{lstlisting}
+\begin{lstlisting}[style=jl, basicstyle=\ttfamily\tiny]
+# group 1: u_sosk, u_sosk, u_sosk, d_sksk, d_soso
+const pn_contr1 = (
+    "abcy,dey,αιai,βηbg,ϵζef,γδcd,κθjh,ijz,fghz,βγ,δϵ,ικ,θη->αζyz",
+    ...
+)
+const pn_coef1 = (-1, 1, 1, -1, -1, 1,)
+const pn_args1 = (:vvv_sk, :vdv_sk, :u_sosk, ...)
+\end{lstlisting}
+  \begin{itemize}\small
+    \item One set of constants per group of perambulator blocks.
+    \item Inside a group all terms share one argument list.
+  \end{itemize}
+\end{frame}
+
+% ============================================================================
+\section{Validation}
+\begin{frame}{Checks against the production code}
+  \centering\small
+  \begin{tabular}{@{}lccc@{}}
+    \toprule
+    Correlator & terms & matched & result \\
+    \midrule
+    $\pi N\to\pi N$ & 12 & 12 & identical \\
+    $\pi N\to\Delta$ & 6 & 6 & identical \\
+    $\Delta\to\pi N$ & 6 & 6 & \alert{production had an extra $-1$} \\
+    \bottomrule
+  \end{tabular}
+  \vspace{8pt}
+  \begin{block}{$\Delta\to\pi N$ sign, tested on data (ucas, conf.\ 2700)}
+    \begin{itemize}\small
+      \item exact: production type 2 $= -\gamma_5(\text{type 1})^\dagger\gamma_5$, residual $3\times10^{-6}$
+      \item $C_{\pi N\Delta} = s\,C_{\Delta\pi N}^\dagger$: $s = -1.01$ (should be $+1$)
+      \item fixed in \texttt{c2pt\_Delta\_piN.jl} before the production run
+    \end{itemize}
+  \end{block}
+  \small End to end on data (ucas): exported $\pi N$ strings $=$ production, rel.\ diff.\ $10^{-16}$.
+  23 automatic tests in \texttt{tests.wl}, all passed.
+\end{frame}
+
+\begin{frame}{Three pions: $\pi^+\pi^+\pi^+\to\pi^+\pi^+\pi^+$}
+  \centering
+  \includegraphics[width=\textwidth]{pipipi_classes}
+  \vspace{4pt}
+  \begin{itemize}\small
+    \item $3!\times3! = 36$ terms, as in the reference of PyTorTractor.
+    \item Coefficient $(-1)^{\text{loops}}$: 3 loops $-1$, 2 loops $+1$, 1 loop $-1$.
+    \item \textcolor{blue!70!black}{blue}: $u$ ($t_0\to t_1$),
+          \textcolor{red!75!black}{red}: $d$ ($t_1\to t_0$).
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{$\pi N$ and $\pi N\leftrightarrow\Delta$ as quark-line diagrams}
+  \centering
+  \includegraphics[width=\textwidth]{piN_piN_diagrams}\\[2pt]
+  \scriptsize $\pi N\to\pi N$: 12 Wick terms in 4 diagrams; (a), (c) = \texttt{pn\_contr1},
+  (b), (d) = \texttt{pn\_contr2}; (d) disconnected\\[4pt]
+  \includegraphics[width=0.42\textwidth]{piN_Delta_diagrams}\\[2pt]
+  \scriptsize (a) $\pi N\to\Delta^{++}$, (b) $\Delta^{++}\to\pi N$: 6 Wick terms each\\[3pt]
+  \textcolor{blue!70!black}{blue} $t_0\to t_1$, \textcolor{red!75!black}{red} $t_1\to t_0$,
+  \textcolor{green!50!black}{green dashed}: inside one time slice; sink on the left
+\end{frame}
+
+\begin{frame}{Roper channel: $\sigma N\to\sigma N$ vs.\ PyTorTractor}
+  \small
+  $\sigma = \vec\pi\cdot\vec\pi/\sqrt3$, $I=1/2$: 6624 Wick terms $\to$ 1378 nonzero with $m_u=m_d$
+  $\to$ 31 topologies. Single-pion loops cancel.\\[6pt]
+  \centering\scriptsize
+  \begin{tabular}{@{}llll@{}}
+    \toprule
+    Correlator & PyTorTractor & DistillWick & Result \\
+    \midrule
+    $N(\pi\pi)_{I=0}$ & 367 diagr.\ $\to$ 99 graphs & 99 graphs & identical \\
+    $N\pi$, $I=1/2$ & 15 diagr.\ $\to$ 4 graphs & 4 graphs & identical \\
+    $p$, $p\pi^+$, $p\pi^+\pi^+$, $p\pi^+\pi^-$ & 1, 4, 42, 42 & 1, 4, 42, 42 & same \\
+    $(\pi\pi)_{I=0}$, $\pi^+\pi^+\pi^+$ & 9, 36 & 9, 36 & same \\
+    \bottomrule
+  \end{tabular}\\[6pt]
+  \raggedright
+  PyTorTractor stores quark-slot patterns; reduced to hadron-level graphs, the two agree:
+  same graphs, same weight $\sum|c|$ per graph.
+\end{frame}
+
+\begin{frame}{Three hadrons: $\pi\Delta$ and $\pi\pi N$, $I=5/2$}
+  \small
+  Highest charge state: $\pi^+\Delta^{++}$ and $\pi^+\pi^+p$. No single baryon, no $\pi^0$,
+  no annihilation. \texttt{examples/run\_piDelta.wl}\\[6pt]
+  \centering\scriptsize
+  \begin{tabular}{@{}llll@{}}
+    \toprule
+    Matrix element & Wick terms & graphs & check \\
+    \midrule
+    $\pi^+\Delta^{++}\to\pi^+\Delta^{++}$ & $24=4!$ & 2 & PyTorTractor: same, $\sum|c|=6, 18$ \\
+    $\pi^+\pi^+p\to\pi^+\Delta^{++}$ & $48=4!\,2!$ & 6 & no reference \\
+    $\pi^+\pi^+p\to\pi^+\pi^+p$ & $144=4!\,3!$ & 42 & PyTorTractor: 42 \\
+    \bottomrule
+  \end{tabular}\\[6pt]
+  \raggedright
+  \begin{itemize}\small
+    \item Two pions at one time: \texttt{vdv\_sk1}, \texttt{vdv\_sk2}; $\Delta$ with $C\gamma_+$.
+    \item \texttt{MergeIsospin} changes nothing here (no $\pi^0$).
+    \item No change in the package was needed.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{The strings also work in Python: \texttt{opt\_einsum}}
+  \begin{itemize}\small
+    \item Exported strings passed \emph{unchanged} (Greek letters included) to
+          \texttt{opt\_einsum.contract}.
+    \item $\pi N\to\pi N$ (12 terms), $\pi N\to\Delta$, $\Delta\to\pi N$ (6 each), random tensors:
+          all agree with \texttt{numpy.einsum} to $<2\times10^{-15}$.
+    \item Path search: \texttt{"greedy"} is instant; \texttt{"optimal"}/\texttt{"dp"} did not finish
+          in 10 min for the 13-tensor networks.
+    \item \texttt{numpy.einsum(optimize=True)} caps intermediates and falls back to a naive loop:
+          give it an explicit path.
+  \end{itemize}
+  \vspace{6pt}
+  \centering\small
+  Same strings: Julia (OMEinsum), Python (\href{https://github.com/dgasmith/opt_einsum}{opt\_einsum}, numpy, PyTorch, \dots)
+\end{frame}
+
+% ============================================================================
+\section{Pitfalls and outlook}
+\begin{frame}{Pitfalls}
+  \begin{itemize}
+    \item Read files with \texttt{CharacterEncoding -> "UTF8"} (Greek letters).
+    \item \texttt{Pi}, \texttt{E}, \texttt{I}, \texttt{C}, \texttt{D}, \texttt{N} are built-in names.
+    \item \texttt{KroneckerDelta[a, a]} $\to 1$: use \texttt{DD}.
+    \item Never use an index name as a \texttt{Table} iterator: infinite recursion.
+    \item One character per index.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Comparison and next steps}
+  \centering\scriptsize
+  \begin{tabular}{@{}lll@{}}
+    \toprule
+    Tool & Language & Output \\
+    \midrule
+    QCT & Mathematica & QDP++ code, point sources \\
+    WickContractions (Culver) & Python & LapH diagrams \\
+    LQCDMaster / wicklib & Python & einsum strings \\
+    PyTorTractor & Python, PyTorch & full pipeline \\
+    ConCorD & Python & compiled tensor networks \\
+    \alert{DistillWick} & Mathematica & OMEinsum strings for our GPU code \\
+    \bottomrule
+  \end{tabular}
+  \vspace{6pt}
+  \begin{itemize}\small
+    \item $\sigma N$ exported: \texttt{MergeIsospin} ($m_u=m_d$) 6624 $\to$ 1378 terms;
+          two pions at one time: \texttt{vdv\_sk1}, \texttt{vdv\_sk2}.
+    \item Next: baryon-operator symmetry (PyTorTractor: 367 diagrams).
+    \item Later: merge identical diagrams; operator construction (irreps).
+  \end{itemize}
+\end{frame}
+
+\thankyouframe
+
+\end{document}

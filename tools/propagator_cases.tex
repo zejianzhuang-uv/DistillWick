@@ -1,0 +1,71 @@
+\documentclass[border=8pt]{standalone}
+\usepackage{fontspec}
+\usepackage{xeCJK}
+\setCJKmainfont{Songti SC}
+\usepackage{amsmath}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+
+% one panel: #1 title, #2 drawing, #3 formula, #4 Julia block, #5 perambulator slice
+\newcommand{\panel}[5]{%
+\begin{tikzpicture}[>={Stealth[length=3mm]}]
+  \draw[gray, dashed] (0,-0.2) -- (0,2.2);
+  \draw[gray, dashed] (4.4,-0.2) -- (4.4,2.2);
+  \node[below] at (0,-0.2) {$t_{sk}$ (sink)};
+  \node[below] at (4.4,-0.2) {$t_{so}$ (source)};
+  \node[above] at (2.2,2.4) {\textbf{#1}};
+  #2
+  \node[align=center] at (2.2,-1.5) {#3\\[3pt] \small #4\\[1pt] \small #5};
+\end{tikzpicture}}
+
+\tikzset{qb/.style={circle, fill=red!70!black, inner sep=2.2pt},
+         q/.style={circle, fill=blue!70!black, inner sep=2.2pt},
+         line/.style={->, very thick}}
+
+\newcommand{\Q}[1]{{\color{blue!70!black}#1}}
+\newcommand{\B}[1]{{\color{red!70!black}#1}}
+% S with colored indices: #1 = time of q, #2 = time of qbar
+\newcommand{\Scol}[2]{S^{f,\,\Q{a}\B{g}}_{\Q{\alpha}\B{\eta}}(\Q{#1} \leftarrow \B{#2})}
+\begin{document}
+\begin{tabular}{c}
+{\large Propagator $\Scol{t_q}{t_{\bar q}} = \langle \Q{q^{f,a}_\alpha(t_q)}\,\B{\bar q^{f,g}_\eta(t_{\bar q})}\rangle$}\\[4pt]
+Rule: color (upper), spin (lower) and time (in brackets) are all written \textbf{$q$ end first, $\bar q$ end second}; the arrow points from $\bar q$ to $q$. The sink is drawn on the left, as in $t_{sk} \leftarrow t_{so}$.\\[2pt]
+{\color{blue!70!black}$\bullet$ $q$ end: spin $\alpha$, color $a$}\qquad
+{\color{red!70!black}$\bullet$ $\bar q$ end: spin $\eta$, color $g$}\\[10pt]
+\begin{tabular}{cc}
+\panel{1. Forward: $t_{sk} \leftarrow t_{so}$}{
+  \node[q,  label=above:{$q$ (sink): $\alpha,\ a$}]    (Q) at (0,1) {};
+  \node[qb, label=above:{$\bar q$ (source): $\eta,\ g$}] (B) at (4.4,1) {};
+  \draw[line] (B) -- (Q);}
+ {$\Scol{t_{sk}}{t_{so}}$}
+ {Julia: \texttt{f\_sosk[\Q{$\alpha$}, \B{$\eta$}, \Q{a}, \B{g}]}}
+ {\texttt{peram[\Q{$\alpha$}, \B{$\eta$}, \Q{a}, \B{g}, \Q{t\_sk}, \B{t\_so}]}}
+&
+\panel{2. Backward: $t_{so} \leftarrow t_{sk}$}{
+  \node[qb, label=above:{$\bar q$ (sink): $\eta,\ g$}] (B) at (0,1) {};
+  \node[q,  label=above:{$q$ (source): $\alpha,\ a$}]    (Q) at (4.4,1) {};
+  \draw[line] (B) -- (Q);}
+ {$\Scol{t_{so}}{t_{sk}}$}
+ {Julia: \texttt{f\_skso[\Q{$\alpha$}, \B{$\eta$}, \Q{a}, \B{g}]}}
+ {\texttt{peram[\Q{$\alpha$}, \B{$\eta$}, \Q{a}, \B{g}, \Q{t\_so}, \B{t\_sk}]}}
+\\[14pt]
+\panel{3. Both at source: $t_{so} \leftarrow t_{so}$}{
+  \node[qb, label=right:{$\bar q$ (source): $\eta,\ g$}] (B) at (4.4,0.4) {};
+  \node[q,  label=right:{$q$ (source): $\alpha,\ a$}]    (Q) at (4.4,1.6) {};
+  \draw[line] (B) to[out=180, in=180, looseness=1.6] (Q);}
+ {$\Scol{t_{so}}{t_{so}}$}
+ {Julia: \texttt{f\_soso[\Q{$\alpha$}, \B{$\eta$}, \Q{a}, \B{g}]}}
+ {\texttt{peram[\Q{$\alpha$}, \B{$\eta$}, \Q{a}, \B{g}, \Q{t\_so}, \B{t\_so}]}}
+&
+\panel{4. Both at sink: $t_{sk} \leftarrow t_{sk}$}{
+  \node[qb, label=left:{$\bar q$ (sink): $\eta,\ g$}] (B) at (0,0.4) {};
+  \node[q,  label=left:{$q$ (sink): $\alpha,\ a$}]    (Q) at (0,1.6) {};
+  \draw[line] (B) to[out=0, in=0, looseness=1.6] (Q);}
+ {$\Scol{t_{sk}}{t_{sk}}$}
+ {Julia: \texttt{f\_sksk[\Q{$\alpha$}, \B{$\eta$}, \Q{a}, \B{g}]}}
+ {\texttt{peram[\Q{$\alpha$}, \B{$\eta$}, \Q{a}, \B{g}, \Q{t\_sk}, \B{t\_sk}]}}
+\end{tabular}\\[10pt]
+\small Axes of the perambulator array: (\,$q$ spin, $\bar q$ spin, $q$ eigenvector, $\bar q$ eigenvector, $t_q$, $t_{\bar q}$\,),
+the same order as the indices of $S$. The variable name \texttt{f\_xy} reads ``from $x$ to $y$'' (so = source, sk = sink).
+\end{tabular}
+\end{document}

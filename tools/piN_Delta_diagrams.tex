@@ -1,0 +1,47 @@
+\documentclass[border=1pt]{standalone}
+\usepackage{amsmath}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\definecolor{cfwd}{RGB}{31,94,184}
+\definecolor{cbwd}{RGB}{200,55,45}
+\definecolor{csame}{RGB}{38,140,76}
+\definecolor{cnuc}{RGB}{243,156,18}
+\definecolor{cpion}{RGB}{142,68,173}
+\definecolor{cdelta}{RGB}{22,140,120}
+\tikzset{had/.style={circle, line width=0.5pt, minimum size=4.2mm, inner sep=0pt, font=\scriptsize},
+         nuc/.style={had, draw=cnuc!80!black, fill=cnuc!25},
+         pion/.style={had, draw=cpion!80!black, fill=cpion!15},
+         delta/.style={had, draw=cdelta!80!black, fill=cdelta!20},
+         fwd/.style={->, line width=0.7pt, cfwd},
+         bwd/.style={->, line width=0.7pt, cbwd},
+         same/.style={->, line width=0.7pt, csame, densely dashed},
+         band/.style={rounded corners=1.5pt}}
+\begin{document}
+
+\setlength{\tabcolsep}{2.5pt}\begin{tabular}{@{}cc@{}}
+\begin{tikzpicture}[>={Stealth[length=1.1mm]}]
+\fill[band, cfwd!6] (-0.3,-0.3) rectangle (0.3,1.10);
+\fill[band, cbwd!6] (1.00,-0.3) rectangle (1.60,1.10);
+\node[delta] (D1) at (0.00,0.80) {$\Delta$};
+\node[nuc] (N0) at (1.30,0.80) {$N$};
+\node[pion] (P0) at (1.30,0.00) {$\pi$};
+\draw[same] (N0) to[bend left=40] (P0);
+\draw[fwd] (N0) to[bend left=11] (D1);
+\draw[fwd] (N0) to[bend left=-11] (D1);
+\draw[fwd] (P0) to[bend left=-0] (D1);
+\node[font=\scriptsize] at (0.65,-0.55) {(a)\;$\times6$};
+\end{tikzpicture} & \begin{tikzpicture}[>={Stealth[length=1.1mm]}]
+\fill[band, cfwd!6] (-0.3,-0.3) rectangle (0.3,1.10);
+\fill[band, cbwd!6] (1.00,-0.3) rectangle (1.60,1.10);
+\node[nuc] (N1) at (0.00,0.80) {$N$};
+\node[pion] (P1) at (0.00,0.00) {$\pi$};
+\node[delta] (D0) at (1.30,0.80) {$\Delta$};
+\draw[same] (P1) to[bend left=40] (N1);
+\draw[fwd] (D0) to[bend left=-11] (N1);
+\draw[fwd] (D0) to[bend left=11] (N1);
+\draw[fwd] (D0) to[bend left=0] (P1);
+\node[font=\scriptsize] at (0.65,-0.55) {(b)\;$\times6$};
+\end{tikzpicture}\\
+\end{tabular}
+\end{document}
