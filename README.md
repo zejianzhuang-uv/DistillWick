@@ -42,6 +42,11 @@ Sink t₁ on the left, source t₀ on the right; ×n is the number of Wick terms
 red: t₁ → t₀, green dashed: inside one time slice. (d) is the disconnected π × N diagram.
 The script is [`examples/run_piN.wl`](examples/run_piN.wl); the generated Julia file is in `examples/output/`.
 
+The transition correlators πN → Δ⁺⁺ and Δ⁺⁺ → πN have one hadron-level diagram each, with 6 Wick terms
+(script [`examples/Delta_piN.wl`](examples/Delta_piN.wl), colours as above):
+
+![πN → Δ and Δ → πN diagrams](figures/piN_Delta_diagrams.png)
+
 ## Requirements
 
 Mathematica / Wolfram (tested with 13.3 and 15.0) or `wolframscript`. No other packages.
