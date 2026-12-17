@@ -31,6 +31,17 @@ strings; loading the data and running the contractions is left to your own code.
 
 Details of each check are in [Validation](#validation).
 
+## Example: πN → πN
+
+DistillWick is used in my current research on the Δ(1232) resonance in πN scattering with lattice QCD.
+The πN → πN correlator has 12 Wick terms, which fall into 4 hadron-level diagrams:
+
+![The 12 Wick terms of πN → πN as 4 hadron-level diagrams](figures/piN_piN_diagrams.png)
+
+Sink t₁ on the left, source t₀ on the right; ×n is the number of Wick terms. Blue: quark line t₀ → t₁,
+red: t₁ → t₀, green dashed: inside one time slice. (d) is the disconnected π × N diagram.
+The script is [`examples/run_piN.wl`](examples/run_piN.wl); the generated Julia file is in `examples/output/`.
+
 ## Requirements
 
 Mathematica / Wolfram (tested with 13.3 and 15.0) or `wolframscript`. No other packages.
