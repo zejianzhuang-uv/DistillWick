@@ -14,8 +14,10 @@ DistillWick
    argument names.
 
 The strings are meant for [OMEinsum.jl](https://github.com/under-Peter/OMEinsum.jl); they work unchanged with
-Python's [opt_einsum](https://github.com/dgasmith/opt_einsum) or `numpy.einsum`. DistillWick only produces the
-strings; loading the data and running the contractions is left to your own code.
+Python's [opt_einsum](https://github.com/dgasmith/opt_einsum). The index letters are the ones you write in the
+operators; the examples use Greek letters for spin, but if you write only ASCII letters (avoiding `y` and `z`)
+the strings also work with `numpy.einsum` and `torch.einsum`. DistillWick only produces the strings; loading the
+data and running the contractions is left to your own code.
 
 ## Highlights
 
