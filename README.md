@@ -17,6 +17,20 @@ The strings are meant for [OMEinsum.jl](https://github.com/under-Peter/OMEinsum.
 Python's [opt_einsum](https://github.com/dgasmith/opt_einsum) or `numpy.einsum`. DistillWick only produces the
 strings; loading the data and running the contractions is left to your own code.
 
+## Highlights
+
+- **Checked against production code and real data.** For πN → πN (12 terms) and πN ↔ Δ (6 terms each way),
+  every generated term, sign included, agrees with an independent hand-written production code. On lattice
+  data the exported πN strings reproduce the production correlator to a relative difference of 10⁻¹⁶.
+- **Checked against an independent package.** For π⁺π⁺π⁺, pπ⁺, pπ⁺π⁺, pπ⁺π⁻, (ππ)_{I=0}, πΔ and σN,
+  DistillWick gives the same hadron-level diagrams as
+  [PyTorTractor](https://github.com/Herzallah15/PyTorTractor), with equal weights where compared.
+- **Three-hadron systems.** The same input handles meson–meson–meson (π⁺π⁺π⁺, 36 Wick terms) and
+  meson–meson–baryon (ππN) operators, including the I = 5/2 πΔ–ππN matrix (24, 48 and 144 terms) and
+  σN → σN in the Roper channel (6624 terms, 1378 after merging).
+
+Details of each check are in [Validation](#validation).
+
 ## Requirements
 
 Mathematica / Wolfram (tested with 13.3 and 15.0) or `wolframscript`. No other packages.
