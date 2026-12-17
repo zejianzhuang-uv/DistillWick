@@ -134,6 +134,28 @@ The last line is `23 of 23 tests passed.`
 - C. Morningstar *et al.*, Phys. Rev. D **83**, 114505 (2011), [arXiv:1104.3870](https://arxiv.org/abs/1104.3870)
   (stochastic LapH).
 
+### Software used with DistillWick
+
+- [OMEinsum.jl](https://github.com/under-Peter/OMEinsum.jl): Julia einsum backend the exported strings are written for.
+- [opt_einsum](https://github.com/dgasmith/opt_einsum): D. G. A. Smith, J. Gray, J. Open Source Softw. **3**, 753 (2018),
+  [doi:10.21105/joss.00753](https://doi.org/10.21105/joss.00753).
+- [PyTorTractor](https://github.com/Herzallah15/PyTorTractor) (H. Alharazin): independent contraction package used for
+  the cross-checks in [Validation](#validation).
+
+### Related tools for Wick contractions
+
+- [Simplified-Wick-Contractions](https://github.com/Herzallah15/Simplified-Wick-Contractions) (H. Alharazin).
+- ConCorD: T. Shrimal, M. Padmanath, [arXiv:2611.36391](https://arxiv.org/abs/2611.36391),
+  [repository](https://github.com/Tanishk-Shrimal/ConCorD).
+- LQCDMaster (`generate_einsum`): H. Gao *et al.*, [arXiv:2607.15001](https://arxiv.org/abs/2607.15001),
+  [repository](https://github.com/sjtu-sai-agents/LQCD_Master).
+- Quark Contraction Tool (QCT): D. Djukanovic, [arXiv:1603.01576](https://arxiv.org/abs/1603.01576).
+- [AutoWick](https://github.com/andreas-hackl/AutoWick) (A. Hackl), used in A. Hackl, C. Lehner,
+  [arXiv:2412.17442](https://arxiv.org/abs/2412.17442).
+- [Qlattice auto_contractor](https://github.com/jinluchang/Qlattice) (L. Jin *et al.*).
+- [PerambulatorContractions.jl](https://github.com/ResStump/PerambulatorContractions.jl) and
+  [sLapH-contractions](https://github.com/HISKP-LQCD/sLapH-contractions).
+
 ## License
 
 MIT, see [`LICENSE`](LICENSE).
