@@ -66,8 +66,9 @@ Julia file; Mathematica is not needed there.
 File & Content \\
 \midrule
 \code{DistillWick.wl} & the package \\
+\code{install.m}, \code{Kernel/init.m} & installer; loader for \code{<<DistillWick`} \\
 \code{docs/conventions.md} & all conventions (fields, propagator, conjugation, export) \\
-\code{tests.wl} & 23 automatic tests \\
+\code{tests.wl} & 24 automatic tests \\
 \code{examples/run\_piN.wl} & short example: $\pi N\to\pi N$, open in a notebook \\
 \code{examples/run\_pipipi.wl} & short example: three pions \\
 \code{examples/run\_sigmaN.wl}, \code{run\_piDelta.wl} & $\sigma N$ (Roper channel); $\pi\Delta$ and $\pi\pi N$ ($I=5/2$) \\
@@ -79,7 +80,14 @@ File & Content \\
 \end{tabularx}
 \end{center}
 
-\noindent The files contain Greek letters, so they must be read as UTF-8. In a notebook:
+\noindent To install the package (again: a new installation replaces the old one) and load it:
+\begin{lstlisting}[style=wl]
+Import["https://raw.githubusercontent.com/zejianzhuang-uv/DistillWick/main/install.m"];
+InstallDistillWick[]
+<<DistillWick`
+\end{lstlisting}
+Without installing, load the file directly. The files contain Greek letters, so they must be read as UTF-8.
+In a notebook:
 \begin{lstlisting}[style=wl]
 Get[FileNameJoin[{NotebookDirectory[], "..", "DistillWick.wl"}],
   CharacterEncoding -> "UTF8"];
@@ -88,7 +96,7 @@ From a terminal (\code{wolframscript -file} would read the file as Latin-1 and f
 \begin{lstlisting}[style=wl]
 wolframscript -code 'Get["/path/to/DistillWick/tests.wl", CharacterEncoding -> "UTF8"]'
 \end{lstlisting}
-The last line of the test output is ``23 of 23 tests passed.''
+The last line of the test output is ``24 of 24 tests passed.''
 
 % ============================================================================
 \section{Conventions}

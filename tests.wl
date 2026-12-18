@@ -12,6 +12,8 @@ here = If[$InputFileName =!= "",
   NotebookDirectory[]
 ];
 Get[FileNameJoin[{here, "DistillWick.wl"}], CharacterEncoding -> "UTF8"];
+(* the examples loaded below set their own `here`; the install test needs this one *)
+packageDir = here;
 
 
 (* -------------------------------------------------------------------------- *)
@@ -292,6 +294,31 @@ tests = {
     MergeIsospin[WickContract[Pion[t1] ** PionBar[t0]]],
     MergeIsospin[WickContract[pi0Sink ** pi0Source]],
     TestID -> "MergeIsospin: pi+ and pi0 give the same term (isospin)"
+  ],
+
+  (* install.m: a new installation replaces the old one completely *)
+  VerificationTest[
+    Module[{dir, target, zip, result},
+      dir = CreateDirectory[];
+      target = FileNameJoin[{dir, "DistillWick"}];
+      (* an old installation with a file that the new one does not have *)
+      CreateDirectory[target];
+      Put["old", FileNameJoin[{target, "old_file.wl"}]];
+      (* the package as a zip archive, as GitHub serves it *)
+      zip = CreateArchive[FileNameJoin[{packageDir, "DistillWick.wl"}],
+        FileNameJoin[{dir, "src.zip"}]];
+      Get[FileNameJoin[{packageDir, "install.m"}]];
+      InstallDistillWick["Source" -> zip, "InstallDirectory" -> dir];
+      result = {
+        FileExistsQ[FileNameJoin[{target, "old_file.wl"}]],
+        FileExistsQ[FileNameJoin[{target, "DistillWick.wl"}]],
+        FileExistsQ[FileNameJoin[{target, "Kernel", "init.m"}]]
+      };
+      DeleteDirectory[dir, DeleteContents -> True];
+      result
+    ],
+    {False, True, True},
+    TestID -> "install.m: replaces the old installation, writes Kernel/init.m"
   ]
 };
 

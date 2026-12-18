@@ -53,10 +53,27 @@ The transition correlators πN → Δ⁺⁺ and Δ⁺⁺ → πN have one hadron
 
 Mathematica / Wolfram (tested with 13.3 and 15.0) or `wolframscript`. No other packages.
 
+## Installation
+
+```mathematica
+Import["https://raw.githubusercontent.com/zejianzhuang-uv/DistillWick/main/install.m"];
+InstallDistillWick[]
+```
+
+This copies the package to `$UserBaseDirectory/Applications/DistillWick`. Running it again installs the latest
+version and deletes the old one first. Then load the package in any session with
+
+```mathematica
+<<DistillWick`
+```
+
+(start a new kernel session if an older version was already loaded). Without installing, you can also load the
+file directly: `Get["/path/to/DistillWick/DistillWick.wl", CharacterEncoding -> "UTF8"]`.
+
 ## Quick start
 
 ```mathematica
-Get["/path/to/DistillWick/DistillWick.wl", CharacterEncoding -> "UTF8"];
+<<DistillWick`
 
 (* proton P = eps_abc u_a (u_b Γ1 d_c) at the sink t1 and its conjugate at the source t0 *)
 protonSink = Eps[a, b, c] Gam[1, β, γ] *
@@ -111,7 +128,7 @@ The exported Julia files are in `examples/output/`.
 wolframscript -code 'Get["/path/to/DistillWick/tests.wl", CharacterEncoding -> "UTF8"]'
 ```
 
-The last line is `23 of 23 tests passed.`
+The last line is `24 of 24 tests passed.`
 
 ## Validation
 
