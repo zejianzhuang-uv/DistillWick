@@ -19,6 +19,13 @@ operators; the examples use Greek letters for spin, but if you write only ASCII 
 the strings also work with `numpy.einsum` and `torch.einsum`. DistillWick only produces the strings; loading the
 data and running the contractions is left to your own code.
 
+**Operators in the lattice irreps: use [DistillIrrep](https://github.com/zejianzhuang-uv/DistillIrrep).**
+DistillWick contracts the quark fields of the hadron operators; it does not project the operators onto the
+irreps of the cubic group. The two-hadron and three-hadron operators of an irrep (which momentum combinations, which spin
+components, which coefficients) are computed with DistillIrrep, our companion package, which exports them to
+Julia. The production code combines both: DistillIrrep gives the operator coefficients, DistillWick the einsum
+strings for the contractions.
+
 ## Highlights
 
 - **Checked against production code and real data.** For πN → πN (12 terms) and πN ↔ Δ (6 terms each way),
