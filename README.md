@@ -31,9 +31,10 @@ strings for the contractions.
 - **Checked against production code and real data.** For πN → πN (12 terms) and πN ↔ Δ (6 terms each way),
   every generated term, sign included, agrees with an independent hand-written production code. On lattice
   data the exported πN strings reproduce the production correlator to a relative difference of 10⁻¹⁶.
-- **Checked against an independent package.** For π⁺π⁺π⁺, pπ⁺, pπ⁺π⁺, pπ⁺π⁻, (ππ)_{I=0}, πΔ and σN,
-  DistillWick gives the same hadron-level diagrams as
-  [PyTorTractor](https://github.com/Herzallah15/PyTorTractor), with equal weights where compared.
+- **Reproduces an independent package.** For all 9 correlators of
+  [PyTorTractor](https://github.com/Herzallah15/PyTorTractor)'s reference set that we compared (σN, Nπ, πΔ,
+  p, pπ⁺, pπ⁺π⁺, pπ⁺π⁻, (ππ)_{I=0}, π⁺π⁺π⁺), DistillWick gives the same diagrams; for σN, Nπ and πΔ also the
+  same weight of every diagram.
 - **Three-hadron systems.** The same input handles meson–meson–meson (π⁺π⁺π⁺, 36 Wick terms) and
   meson–meson–baryon (ππN) operators, including the I = 5/2 πΔ–ππN matrix (24, 48 and 144 terms) and
   σN → σN in the Roper channel (6624 terms, 1378 after merging).
@@ -139,10 +140,29 @@ The last line is `24 of 24 tests passed.`
 
 ## Validation
 
-- πN → πN and πN → Δ: every term agrees with a hand-written production code, including the signs; on lattice
-  data the exported πN strings reproduce the production result to a relative difference of 10⁻¹⁶.
-- π⁺π⁺π⁺, pπ⁺, pπ⁺π⁺, pπ⁺π⁻, (ππ)_{I=0}, πΔ and σN: the same diagrams (hadron-level graphs, with equal weights
-  where compared) as the reference set of [PyTorTractor](https://github.com/Herzallah15/PyTorTractor).
+**Short answer: yes, DistillWick reproduces the other codes**, at the level given in the column "Compared".
+
+| Reference | Correlator | Compared | Result |
+|---|---|---|---|
+| our hand-written production code | πN → πN | every Wick term: blocks, indices, coefficient, sign | 12/12 terms identical |
+| our hand-written production code | πN → Δ, Δ → πN | the same | 6/6 terms identical, each way |
+| production code on lattice data | πN → πN | the correlator from the exported strings | relative difference 10⁻¹⁶ |
+| PyTorTractor | σN (N(ππ)_{I=0}) | diagrams, and the weight Σ\|c\| of each diagram | same 99 diagrams, every weight equal |
+| PyTorTractor | Nπ, I = 1/2 | the same | same 4 diagrams, every weight equal |
+| PyTorTractor | π⁺Δ⁺⁺ | the same | same 2 diagrams, weights 6 and 18 in both |
+| PyTorTractor | p, pπ⁺, pπ⁺π⁺, pπ⁺π⁻ | number of diagrams | 1, 4, 42, 42 in both |
+| PyTorTractor | (ππ)_{I=0}, π⁺π⁺π⁺ | number of diagrams | 9, 36 in both |
+
+- **Diagram** here means a hadron-level graph: which hadron each quark line connects. PyTorTractor stores its
+  diagrams at the level of quark slots inside a baryon and merges slot patterns that are equal by the baryon
+  symmetry (367 for σN, where DistillWick has 1378 terms after `MergeIsospin`). Reduced to hadron-level graphs,
+  both lists are the same.
+- The two codes split a graph into terms differently, so against PyTorTractor the sum of |coefficients| per
+  graph is compared, not each signed term. The signs are checked term by term against the production code.
+- Not yet checked against any reference: ππN → πΔ (48 terms).
+
+The scripts are in `examples/` (`run_sigmaN.wl`, `run_piDelta.wl`, `run_pipipi.wl`); the details are in the
+tutorial.
 
 ## Documentation
 
