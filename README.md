@@ -166,11 +166,30 @@ The last line is `24 of 24 tests passed.`
 The scripts are in `examples/` (`run_sigmaN.wl`, `run_piDelta.wl`, `run_pipipi.wl`); the details are in the
 tutorial.
 
+## Using DistillWick with an AI assistant
+
+The file [`skills/distillwick/SKILL.md`](skills/distillwick/SKILL.md) is a short usage guide written for AI
+coding assistants: the input rules, the functions and options, the export formats and the common
+errors. With it, an assistant writes DistillWick code from the actual API instead of guessing.
+
+- **Claude Code**: copy the folder to your skills folder; Claude then loads it whenever a task
+  uses DistillWick.
+  ```sh
+  mkdir -p ~/.claude/skills/distillwick
+  curl -L -o ~/.claude/skills/distillwick/SKILL.md \
+    https://raw.githubusercontent.com/zejianzhuang-uv/DistillWick/main/skills/distillwick/SKILL.md
+  ```
+  For a single project, use `.claude/skills/distillwick/` inside the project instead of `~/.claude/skills/`.
+- **Other assistants** (Codex, Cursor, Copilot, ChatGPT, …): add the file to the conversation or
+  the project context, or point to it from your `AGENTS.md` or rules file, e.g.
+  "Before writing DistillWick code, read `skills/distillwick/SKILL.md`."
+
 ## Documentation
 
 - [`docs/tutorial.pdf`](docs/tutorial.pdf): tutorial with all conventions and worked examples
   (source in `tutorial/`).
 - [`docs/slides.pdf`](docs/slides.pdf): short presentation.
+- `skills/distillwick/SKILL.md`: usage guide for AI assistants (see above).
 - `figures/`: quark-line diagrams; `tools/`: the Python scripts that draw them.
 
 ## References
