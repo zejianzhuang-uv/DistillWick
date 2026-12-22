@@ -183,6 +183,7 @@ window.MathJax = {
     <a class="btn" href="tutorial.pdf">Tutorial (PDF)</a>
     <a class="btn" href="slides.pdf">Slides (PDF)</a>
     <a class="btn" href="https://github.com/zejianzhuang-uv/DistillWick">Source on GitHub</a>
+    <a class="btn" href="#cite">How to cite</a>
   </div>
   <div class="badges">
     <span class="tag">Mathematica 13.3 · Wolfram 15.0</span>
@@ -212,6 +213,7 @@ window.MathJax = {
 <li><a href="#validation">Validation</a></li>
 <li><a href="#tests">Tests</a></li>
 <li><a href="#ai">Using with an AI assistant</a></li>
+<li><a href="#cite">How to cite</a></li>
 <li><a href="#references">References and related tools</a></li>
 </ol>
 </nav>
@@ -508,6 +510,23 @@ the actual API instead of guessing.</p>
 <div class="codebox"><div class="bar">Shell<button>Copy</button></div><pre><code class="language-bash">mkdir -p ~/.claude/skills/distillwick
 curl -L -o ~/.claude/skills/distillwick/SKILL.md \
   https://raw.githubusercontent.com/zejianzhuang-uv/DistillWick/main/skills/distillwick/SKILL.md</code></pre></div>
+
+<!-- ============================= Cite ============================= -->
+<h2 id="cite">How to cite</h2>
+
+<div class="card q">
+<p>DistillWick is our own approach to the contractions of distillation correlators: the Wick contraction is done symbolically, once, and every term is exported as an einsum string over distillation blocks and perambulators, grouped so that the contraction code only evaluates strings. If DistillWick helps your work, please cite it:</p>
+</div>
+
+<div class="codebox"><div class="bar">BibTeX<button>Copy</button></div><pre><code class="language-none">@misc{Zhuang:2026DistillWick,
+  author       = {Zhuang, Zejian},
+  title        = {{DistillWick}: {Wick} contractions for distillation, exported as einsum strings},
+  year         = {2026},
+  howpublished = {\url{https://github.com/zejianzhuang-uv/DistillWick}}
+}</code></pre></div>
+
+<p class="foot">GitHub's “Cite this repository” button (from <code>CITATION.cff</code>) gives the same
+entry in other formats.</p>
 
 <!-- ============================= References ============================= -->
 <h2 id="references">References and related tools</h2>

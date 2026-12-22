@@ -29,6 +29,8 @@ components, which coefficients) are computed with DistillIrrep, our companion pa
 Julia. The production code combines both: DistillIrrep gives the operator coefficients, DistillWick the einsum
 strings for the contractions.
 
+**If you use DistillWick, please cite it:** see [Citing DistillWick](#citing-distillwick).
+
 ## Highlights
 
 - **Checked against production code and real data.** For πN → πN (12 terms) and πN ↔ Δ (6 terms each way),
@@ -192,6 +194,21 @@ errors. With it, an assistant writes DistillWick code from the actual API instea
 - [`docs/slides.pdf`](docs/slides.pdf): short presentation.
 - `skills/distillwick/SKILL.md`: usage guide for AI assistants (see above).
 - `figures/`: quark-line diagrams; `tools/`: the Python scripts that draw them.
+
+## Citing DistillWick
+
+DistillWick is our own approach to the contractions of distillation correlators: the Wick contraction is done symbolically, once, and every term is exported as an einsum string over distillation blocks and perambulators, grouped so that the contraction code only evaluates strings. If DistillWick helps your work, please cite it:
+
+```bibtex
+@misc{Zhuang:2026DistillWick,
+  author       = {Zhuang, Zejian},
+  title        = {{DistillWick}: {Wick} contractions for distillation, exported as einsum strings},
+  year         = {2026},
+  howpublished = {\url{https://github.com/zejianzhuang-uv/DistillWick}}
+}
+```
+
+GitHub's "Cite this repository" button (from [`CITATION.cff`](CITATION.cff)) gives the same entry in other formats.
 
 ## References
 

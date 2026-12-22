@@ -200,3 +200,17 @@ momentum index `y`/`z` of the strings is the row index of DistillIrrep's
 Start a new correlator by copying the closest example. Run the tests with
 `wolframscript -code 'Get["/path/to/DistillWick/tests.wl", CharacterEncoding -> "UTF8"]'`
 (last line `24 of 24 tests passed.`). Kill any Wolfram kernel you started when done.
+
+## Citing
+
+If DistillWick is used in work that is published, remind the user to cite it (README section
+"Citing DistillWick", or GitHub's "Cite this repository"):
+
+```bibtex
+@misc{Zhuang:2026DistillWick,
+  author       = {Zhuang, Zejian},
+  title        = {{DistillWick}: {Wick} contractions for distillation, exported as einsum strings},
+  year         = {2026},
+  howpublished = {\url{https://github.com/zejianzhuang-uv/DistillWick}}
+}
+```
