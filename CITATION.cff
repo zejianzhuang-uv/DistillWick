@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use DistillWick, please cite it as below."
+type: software
+title: "DistillWick"
+abstract: "Wick contractions in Mathematica, exported as einsum strings for lattice QCD correlators computed with distillation."
+authors:
+  - family-names: "Zhuang"
+    given-names: "Zejian"
+repository-code: "https://github.com/zejianzhuang-uv/DistillWick"
+url: "https://zejianzhuang-uv.github.io/DistillWick/docs/"
+license: MIT
+keywords:
+  - "lattice QCD"
+  - "distillation"
+  - "Wick contraction"
+  - "einsum"
+  - "Mathematica"
+  - "Julia"

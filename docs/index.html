@@ -154,6 +154,7 @@ window.MathJax = {
     <a href="#quickstart">Quick start</a>
     <a href="#functions">Functions</a>
     <a href="#validation">Validation</a>
+    <a href="#ai">AI skill</a>
     <a href="tutorial.pdf">Tutorial</a>
     <a href="https://github.com/zejianzhuang-uv/DistillWick">GitHub</a>
   </nav>
@@ -199,6 +200,7 @@ window.MathJax = {
 <li><a href="#examples">Examples</a></li>
 <li><a href="#validation">Validation</a></li>
 <li><a href="#tests">Tests</a></li>
+<li><a href="#ai">Using with an AI assistant</a></li>
 <li><a href="#references">References and related tools</a></li>
 </ol>
 </nav>
@@ -469,6 +471,32 @@ against the production code.</li>
 <div class="codebox"><div class="bar">Shell<button>Copy</button></div><pre><code class="language-bash">wolframscript -code 'Get["/path/to/DistillWick/tests.wl", CharacterEncoding -> "UTF8"]'</code></pre></div>
 
 <p>The last line is <code>24 of 24 tests passed.</code></p>
+
+<!-- ============================= AI ============================= -->
+<h2 id="ai">Using DistillWick with an AI assistant</h2>
+
+<p>The file <a href="https://github.com/zejianzhuang-uv/DistillWick/blob/main/skills/distillwick/SKILL.md"><code>skills/distillwick/SKILL.md</code></a>
+is a short usage guide written for AI coding assistants: the input rules, the functions and
+options, the export formats and the common errors. With it, an assistant writes DistillWick code from
+the actual API instead of guessing.</p>
+
+<div class="grid3" style="grid-template-columns:1fr 1fr">
+  <div class="card">
+    <h4>Claude Code</h4>
+    <p>Copy the skill to your skills folder; Claude then loads it whenever a task uses DistillWick.
+    For a single project, use <code>.claude/skills/distillwick/</code> inside the project instead.</p>
+  </div>
+  <div class="card">
+    <h4>Other assistants</h4>
+    <p>Codex, Cursor, Copilot, ChatGPT, …: add the file to the conversation or the project
+    context, or point to it from your <code>AGENTS.md</code> or rules file: “Before writing
+    DistillWick code, read <code>skills/distillwick/SKILL.md</code>.”</p>
+  </div>
+</div>
+
+<div class="codebox"><div class="bar">Shell<button>Copy</button></div><pre><code class="language-bash">mkdir -p ~/.claude/skills/distillwick
+curl -L -o ~/.claude/skills/distillwick/SKILL.md \
+  https://raw.githubusercontent.com/zejianzhuang-uv/DistillWick/main/skills/distillwick/SKILL.md</code></pre></div>
 
 <!-- ============================= References ============================= -->
 <h2 id="references">References and related tools</h2>
