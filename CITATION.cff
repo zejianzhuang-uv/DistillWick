@@ -6,6 +6,7 @@ abstract: "Wick contractions in Mathematica, exported as einsum strings for latt
 authors:
   - family-names: "Zhuang"
     given-names: "Zejian"
+    affiliation: "Instituto de Física Corpuscular (IFIC), CSIC – Universitat de València"
 repository-code: "https://github.com/zejianzhuang-uv/DistillWick"
 url: "https://zejianzhuang-uv.github.io/DistillWick/docs/"
 license: MIT
