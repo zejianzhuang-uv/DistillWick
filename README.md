@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/logo.svg" alt="DistillWick logo" width="160"></p>
+
 # DistillWick
 
 Wick contractions in Mathematica, exported as einsum strings for lattice QCD correlators computed with
