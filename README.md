@@ -1,4 +1,4 @@
-<p align="center"><img src="docs/logo.svg" alt="DistillWick logo" width="160"></p>
+<p align="center"><img src="docs/logo-name.svg" alt="DistillWick" width="440"></p>
 
 # DistillWick
 
