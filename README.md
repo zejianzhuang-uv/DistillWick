@@ -239,6 +239,14 @@ GitHub's "Cite this repository" button (from [`CITATION.cff`](CITATION.cff)) giv
 - [PerambulatorContractions.jl](https://github.com/ResStump/PerambulatorContractions.jl) and
   [sLapH-contractions](https://github.com/HISKP-LQCD/sLapH-contractions).
 
+## Contact
+
+If you have any questions or problems with DistillWick, please contact me:
+[zejian.zhuang@ific.uv.es](mailto:zejian.zhuang@ific.uv.es) or
+[zejian.zhuang@uv.es](mailto:zejian.zhuang@uv.es).
+
+<p><img src="docs/contact-card.svg" width="583" alt="Zejian Zhuang (庄泽坚), PhD student, Institut de Física Corpuscular (IFIC), CSIC – Universitat de València, C/ Catedrático José Beltrán, 2, 46980 Paterna (Valencia), Spain"></p>
+
 ## License
 
 MIT, see [`LICENSE`](LICENSE).
