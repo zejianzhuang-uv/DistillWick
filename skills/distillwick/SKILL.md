@@ -93,8 +93,12 @@ Length[terms]                 (* πN→πN: 12, π+π+π+: 36, σN→σN: 6624 *
 
 - One `WickTerm` per pairing; nothing merged or dropped. `{}` means no
   flavor-conserving pairing exists.
-- Propagator: `Prop[f, {s_sink, s_src}, {c_sink, c_src}, {t_sink, t_src}]`
-  = ⟨q(t_sink) q̄(t_src)⟩, **sink first everywhere**.
+- Propagator: `Prop[f, {s_q, s_qbar}, {c_q, c_qbar}, {t_q, t_qbar}]`
+  = ⟨q(t_q) q̄(t_qbar)⟩, **q end first, q̄ end second, everywhere**. The q end is
+  where the quark line ends: the sink for `u_sosk`, the source for `d_skso`.
+- Perambulator array: `peram[s_q, s_qbar, ev_q, ev_qbar, tq_idx, tqbar_idx]` with
+  `t_idx = t + 1` (time slices start from 0). So `u_sosk = peram[:, :, :, :, tsk_idx,
+  tso_idx]` and `d_skso = peram[:, :, :, :, tso_idx, tsk_idx]`.
 - `MergeIsospin[terms]`: sets u, d → q (one light perambulator), adds terms that
   become identical, drops zeros (σN: 6624 → 1378). Do it before `ExportEinsum`.
 - `GroupWickTerms[terms]`: `{key -> {terms...}}` grouped by flavor and time slices

@@ -1,3 +1,9 @@
+% Tutorial figure:         xelatex propagator_cases.tex
+% README and web version (without the two long text lines):
+%   xelatex -no-pdf -jobname=propagator_web '\def\webversion{}\input{propagator_cases.tex}'
+%   dvisvgm --no-fonts --exact-bbox -o ../figures/propagator_cases.svg propagator_web.xdv
+%   (then a white background and a 10 pt margin were added to the svg by hand)
+\ifdefined\webversion\def\pgfsysdriver{pgfsys-dvisvgm.def}\fi  % TikZ drawing commands for dvisvgm
 \documentclass[border=8pt]{standalone}
 \usepackage{fontspec}
 \usepackage{xeCJK}
@@ -29,9 +35,12 @@
 \begin{document}
 \begin{tabular}{c}
 {\large Propagator $\Scol{t_q}{t_{\bar q}} = \langle \Q{q^{f,a}_\alpha(t_q)}\,\B{\bar q^{f,g}_\eta(t_{\bar q})}\rangle$}\\[4pt]
+\ifdefined\webversion\else
 Rule: color (upper), spin (lower) and time (in brackets) are all written \textbf{$q$ end first, $\bar q$ end second}; the arrow points from $\bar q$ to $q$. The sink is drawn on the left, as in $t_{sk} \leftarrow t_{so}$.\\[2pt]
+\fi
 {\color{blue!70!black}$\bullet$ $q$ end: spin $\alpha$, color $a$}\qquad
-{\color{red!70!black}$\bullet$ $\bar q$ end: spin $\eta$, color $g$}\\[10pt]
+{\color{red!70!black}$\bullet$ $\bar q$ end: spin $\eta$, color $g$}\\[2pt]
+\small Array indices: \texttt{tsk\_idx} $= t_{sk}+1$, \texttt{tso\_idx} $= t_{so}+1$ (time slices start from 0, Julia arrays from 1).\\[10pt]
 \begin{tabular}{cc}
 \panel{1. Forward: $t_{sk} \leftarrow t_{so}$}{
   \node[q,  label=above:{$q$ (sink): $\alpha,\ a$}]    (Q) at (0,1) {};
@@ -39,7 +48,7 @@ Rule: color (upper), spin (lower) and time (in brackets) are all written \textbf
   \draw[line] (B) -- (Q);}
  {$\Scol{t_{sk}}{t_{so}}$}
  {Julia: \texttt{f\_sosk[\Q{$\alpha$}, \B{$\eta$}, \Q{a}, \B{g}]}}
- {\texttt{peram[\Q{$\alpha$}, \B{$\eta$}, \Q{a}, \B{g}, \Q{t\_sk}, \B{t\_so}]}}
+ {\texttt{peram[\Q{$\alpha$}, \B{$\eta$}, \Q{a}, \B{g}, \Q{tsk\_idx}, \B{tso\_idx}]}}
 &
 \panel{2. Backward: $t_{so} \leftarrow t_{sk}$}{
   \node[qb, label=above:{$\bar q$ (sink): $\eta,\ g$}] (B) at (0,1) {};
@@ -47,7 +56,7 @@ Rule: color (upper), spin (lower) and time (in brackets) are all written \textbf
   \draw[line] (B) -- (Q);}
  {$\Scol{t_{so}}{t_{sk}}$}
  {Julia: \texttt{f\_skso[\Q{$\alpha$}, \B{$\eta$}, \Q{a}, \B{g}]}}
- {\texttt{peram[\Q{$\alpha$}, \B{$\eta$}, \Q{a}, \B{g}, \Q{t\_so}, \B{t\_sk}]}}
+ {\texttt{peram[\Q{$\alpha$}, \B{$\eta$}, \Q{a}, \B{g}, \Q{tso\_idx}, \B{tsk\_idx}]}}
 \\[14pt]
 \panel{3. Both at source: $t_{so} \leftarrow t_{so}$}{
   \node[qb, label=right:{$\bar q$ (source): $\eta,\ g$}] (B) at (4.4,0.4) {};
@@ -55,7 +64,7 @@ Rule: color (upper), spin (lower) and time (in brackets) are all written \textbf
   \draw[line] (B) to[out=180, in=180, looseness=1.6] (Q);}
  {$\Scol{t_{so}}{t_{so}}$}
  {Julia: \texttt{f\_soso[\Q{$\alpha$}, \B{$\eta$}, \Q{a}, \B{g}]}}
- {\texttt{peram[\Q{$\alpha$}, \B{$\eta$}, \Q{a}, \B{g}, \Q{t\_so}, \B{t\_so}]}}
+ {\texttt{peram[\Q{$\alpha$}, \B{$\eta$}, \Q{a}, \B{g}, \Q{tso\_idx}, \B{tso\_idx}]}}
 &
 \panel{4. Both at sink: $t_{sk} \leftarrow t_{sk}$}{
   \node[qb, label=left:{$\bar q$ (sink): $\eta,\ g$}] (B) at (0,0.4) {};
@@ -63,9 +72,12 @@ Rule: color (upper), spin (lower) and time (in brackets) are all written \textbf
   \draw[line] (B) to[out=0, in=0, looseness=1.6] (Q);}
  {$\Scol{t_{sk}}{t_{sk}}$}
  {Julia: \texttt{f\_sksk[\Q{$\alpha$}, \B{$\eta$}, \Q{a}, \B{g}]}}
- {\texttt{peram[\Q{$\alpha$}, \B{$\eta$}, \Q{a}, \B{g}, \Q{t\_sk}, \B{t\_sk}]}}
-\end{tabular}\\[10pt]
+ {\texttt{peram[\Q{$\alpha$}, \B{$\eta$}, \Q{a}, \B{g}, \Q{tsk\_idx}, \B{tsk\_idx}]}}
+\end{tabular}
+\ifdefined\webversion\else
+\\[10pt]
 \small Axes of the perambulator array: (\,$q$ spin, $\bar q$ spin, $q$ eigenvector, $\bar q$ eigenvector, $t_q$, $t_{\bar q}$\,),
 the same order as the indices of $S$. The variable name \texttt{f\_xy} reads ``from $x$ to $y$'' (so = source, sk = sink).
+\fi
 \end{tabular}
 \end{document}

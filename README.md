@@ -106,6 +106,48 @@ WriteJulia["proton_contractions.jl", "proton", exported];
 
 The files must be read as UTF-8 (`CharacterEncoding -> "UTF8"`) because of the Greek index letters.
 
+## Perambulator indices
+
+The exported strings expect every perambulator in this index order:
+
+```julia
+peram[α, η, a, g, tq_idx, tqbar_idx]      # size (4, 4, Nev, Nev, Nt, Nt)
+```
+
+Here `tq_idx = t_q + 1` and `tqbar_idx = t_qbar + 1`: the time slices start from 0, Julia arrays from 1.
+
+| Axis | Index | Meaning | Belongs to |
+|---|---|---|---|
+| 1 | `α` | spin | q end: where the quark line **ends** |
+| 2 | `η` | spin | q̄ end: where the quark line **starts** |
+| 3 | `a` | eigenvector | q end |
+| 4 | `g` | eigenvector | q̄ end |
+| 5 | `tq_idx` | time slice | q end |
+| 6 | `tqbar_idx` | time slice | q̄ end (the time at which the Dirac operator was inverted) |
+
+**The q end always comes first, the q̄ end second.** Which of them is the source or the sink of the correlator
+depends on the quark line. The names in the Julia file read "from → to": `u_sosk` runs from the source (`so`) to
+the sink (`sk`). In the table, `tsk_idx = t_sk + 1` and `tso_idx = t_so + 1`.
+
+| Name | Quark line | `α`, `a` are at | `η`, `g` are at | Array |
+|---|---|---|---|---|
+| `f_sosk` | source → sink | sink | source | `peram[:, :, :, :, tsk_idx, tso_idx]` |
+| `f_skso` | sink → source | source | sink | `peram[:, :, :, :, tso_idx, tsk_idx]` |
+| `f_soso` | inside the source | source | source | `peram[:, :, :, :, tso_idx, tso_idx]` |
+| `f_sksk` | inside the sink | sink | sink | `peram[:, :, :, :, tsk_idx, tsk_idx]` |
+
+![The four propagators between source and sink, with the index order of the perambulator array](figures/propagator_cases.svg)
+
+Blue: q end; red: q̄ end; `f` is the flavor. The sink is drawn on the left. In distillation the color
+indices a and g become eigenvector indices.
+
+If your perambulators are stored in another order, permute them once after loading. For example, for an array
+`mine[a, α, g, η, tq_idx, tqbar_idx]`:
+
+```julia
+peram = permutedims(mine, (2, 4, 1, 3, 5, 6))
+```
+
 ## Functions
 
 | Function | Purpose |

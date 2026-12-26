@@ -88,7 +88,8 @@ Wick contraction of one quark-antiquark pair (same flavor):
 $$\langle q^{u,a}_{\alpha}(t')\, \bar q^{u,g}_{\eta}(t) \rangle = S_{\alpha\eta}^{u,ag}(t' \leftarrow t)$$
 A pair with different flavors gives zero.
 
-Mathematica head of the output (sink first everywhere):
+Mathematica head of the output (q end first, q̄ end second, everywhere; for a line from the sink to the source
+the q end is at the source):
 ```mathematica
 Prop[u, {α, η}, {a, g}, {t1, t0}]    (* S^{u,ag}_{αη}(t1←t0) *)
 ```
@@ -155,7 +156,7 @@ the strings can be made identical to the hand-written ones).
 
 | Factor | einsum indices | Julia argument |
 |---|---|---|
-| `Prop[f, {σ1, σ2}, {e1, e2}, {t1, t0}]` | `σ1 σ2 e1 e2` (as the perambulator array: spin sink, spin source, ev sink, ev source) | `f_` + source label + sink label, e.g. `u_sosk` |
+| `Prop[f, {σ1, σ2}, {e1, e2}, {t1, t0}]` | `σ1 σ2 e1 e2` (as the perambulator array: spin of q, spin of q̄, ev of q, ev of q̄) | `f_` + source label + sink label, e.g. `u_sosk` |
 | `Eps[a, b, c]` | `a b c` + momentum letter | `vvv_sk`, `vvv_so` |
 | `DD[d, e]` | `d e` + momentum letter | `vdv_sk`, `vdv_so` |
 | `Gam[i, σ1, σ2]`, `GamBar[i, σ1, σ2]` | `σ1 σ2` | `Gam1`, `GamBar1`, ... |
