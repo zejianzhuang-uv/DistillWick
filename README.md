@@ -33,6 +33,10 @@ strings for the contractions.
 
 ## Highlights
 
+- **One string per Wick term: the physics stays readable.** A term is not split into hand-made steps with
+  intermediate tensors. Every hadron block, quark line and Γ matrix is visible in one string, which can be compared
+  directly with its quark-line diagram; the order of contraction is left to an optimizer. See
+  [Reading a string](#reading-a-string).
 - **Checked against production code and real data.** For πN → πN (12 terms) and πN ↔ Δ (6 terms each way),
   every generated term, sign included, agrees with an independent hand-written production code. On lattice
   data the exported πN strings reproduce the production correlator to a relative difference of 10⁻¹⁶.
@@ -105,6 +109,31 @@ WriteJulia["proton_contractions.jl", "proton", exported];
 ```
 
 The files must be read as UTF-8 (`CharacterEncoding -> "UTF8"`) because of the Greek index letters.
+
+## Reading a string
+
+Each string is one Wick term, written like the formula on paper. The first term of the proton example, with
+coefficient -1:
+
+```
+"abcy,αηae,βκbd,γζcf,defz,βγ,ζη->ακyz"
+```
+
+| Part | Meaning |
+|---|---|
+| `abcy` | proton at the sink, Φ with momentum `y` |
+| `αηae`, `βκbd` | the two u quark lines, source → sink |
+| `γζcf` | the d quark line, source → sink |
+| `defz` | proton at the source, Φ* with momentum `z` |
+| `βγ`, `ζη` | Γ₁ at the sink and Γ̄₁ at the source |
+| `ακyz` | what remains: the spins and momenta of the correlator |
+
+A letter that appears twice shows what is connected: `a` joins the first u quark line to the sink proton, `e` joins
+it to the source proton. In the examples Greek letters are spins and Latin letters are eigenvectors.
+
+The string says *what* is contracted, not in which order. An optimizer chooses the order, for example `TreeSA` in
+OMEinsum.jl or `optimize="auto-hq"` in opt_einsum, so the code stays close to the physics and can still run fast.
+It also makes checks simple: two codes can be compared term by term, sign included.
 
 ## Perambulator indices
 

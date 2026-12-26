@@ -360,6 +360,34 @@ the strings: loading the data and running the contractions is left to your own c
   </div>
 </div>
 
+<h3 id="reading">One string per Wick term</h3>
+
+<p>A Wick term is not split into hand-made steps with intermediate tensors. It is <b>one string,
+written like the formula on paper</b>, and can be compared directly with its quark-line diagram.
+The first term of the proton correlator in the <a href="#quickstart">quick start</a>, with
+coefficient −1:</p>
+
+<div class="codebox"><div class="bar">einsum string<button>Copy</button></div><pre><code>"abcy,αηae,βκbd,γζcf,defz,βγ,ζη-&gt;ακyz"</code></pre></div>
+
+<table>
+<tr><th>Part</th><th>Meaning</th></tr>
+<tr><td><code>abcy</code></td><td>proton at the sink, Φ with momentum <code>y</code></td></tr>
+<tr><td><code>αηae</code>, <code>βκbd</code></td><td>the two u quark lines, source → sink</td></tr>
+<tr><td><code>γζcf</code></td><td>the d quark line, source → sink</td></tr>
+<tr><td><code>defz</code></td><td>proton at the source, Φ* with momentum <code>z</code></td></tr>
+<tr><td><code>βγ</code>, <code>ζη</code></td><td>Γ₁ at the sink and Γ̄₁ at the source</td></tr>
+<tr><td><code>ακyz</code></td><td>what remains: the spins and momenta of the correlator</td></tr>
+</table>
+
+<p>A letter that appears twice shows what is connected: <code>a</code> joins the first u quark line
+to the sink proton, <code>e</code> joins it to the source proton. In the examples Greek letters are
+spins and Latin letters are eigenvectors.</p>
+
+<p>The string says <em>what</em> is contracted, not in which order. An optimizer chooses the order,
+for example <code>TreeSA</code> in OMEinsum.jl or <code>optimize="auto-hq"</code> in opt_einsum, so
+the code stays close to the physics and can still run fast. It also makes checks simple: two codes
+can be compared term by term, sign included.</p>
+
 <div class="callout"><b>Operators in the lattice irreps:</b> use the companion package
 <a href="https://github.com/zejianzhuang-uv/DistillIrrep">DistillIrrep</a>. DistillWick contracts
 the quark fields; it does not project the operators onto the irreps of the cubic group.
