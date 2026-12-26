@@ -87,6 +87,9 @@ version and deletes the old one first. Then load the package in any session with
 (start a new kernel session if an older version was already loaded). Without installing, you can also load the
 file directly: `Get["/path/to/DistillWick/DistillWick.wl", CharacterEncoding -> "UTF8"]`.
 
+Loading prints a short message with the documentation link and the citation. To turn it off, set
+`$DistillWickStartupMessages = False` before loading.
+
 ## Quick start
 
 ```mathematica

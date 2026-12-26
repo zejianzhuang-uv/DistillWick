@@ -13,6 +13,7 @@
 (*    5. Groups of terms                     -> GroupWickTerms, GroupTerms    *)
 (*    6. Julia file                          -> WriteJulia                    *)
 (*    7. Display in notebooks (the data are not changed)                      *)
+(*    8. Message shown when the package is loaded                             *)
 (* ========================================================================== *)
 
 BeginPackage["DistillWick`"];
@@ -838,6 +839,34 @@ DistillTable[exported_List] := Module[{groups},
     Spacings -> 2
   ]
 ];
+
+
+
+(* ========================================================================== *)
+(*  8. Message shown when the package is loaded                               *)
+(*     Turn it off with  $DistillWickStartupMessages = False  before loading. *)
+(* ========================================================================== *)
+
+pageURL = "https://zejianzhuang-uv.github.io/DistillWick/docs/";
+codeURL = "https://github.com/zejianzhuang-uv/DistillWick";
+
+(* links can be clicked in a notebook; a terminal shows the plain address *)
+link[url_String] := If[TrueQ[$Notebooks], Hyperlink[url], url];
+
+printStartupMessage[] := (
+  Print[
+    Style["DistillWick", Bold],
+    " loaded: Wick contractions for distillation, exported as einsum strings."
+  ];
+  Print["Documentation and examples: ", link[pageURL]];
+  Print["If you use DistillWick in your research, please cite"];
+  Print[
+    " \[Bullet] Z. Zhuang, DistillWick: Wick contractions for distillation, ",
+    "exported as einsum strings (2026), ", link[codeURL]
+  ];
+);
+
+If[Global`$DistillWickStartupMessages =!= False, printStartupMessage[]];
 
 
 End[];
