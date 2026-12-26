@@ -37,8 +37,8 @@ DD::usage =
   "DD[a, b] is the color delta of a meson, indices (antiquark, quark).";
 
 Prop::usage =
-  "Prop[flavor, {s_sink, s_src}, {c_sink, c_src}, {t_sink, t_src}] is the \
-propagator <q(t_sink) qbar(t_src)>.";
+  "Prop[flavor, {s_q, s_qbar}, {c_q, c_qbar}, {t_q, t_qbar}] is the \
+propagator <q(t_q) qbar(t_qbar)>, q end first, qbar end second.";
 WickTerm::usage =
   "WickTerm[coef, factors, props] is one term of a Wick contraction.";
 
@@ -216,7 +216,7 @@ pairingsOfFlavor[fields_List, flavor_] := Module[{quarkPos, antiPos},
 ];
 
 
-(* The propagator <q qbar> of one pair, sink first. *)
+(* The propagator <q qbar> of one pair, q end first. *)
 propOfPair[fields_List, {qPos_, aPos_}] := Module[{q, qbar},
   q    = fields[[qPos]];          (* Quark[flavor, spin, color, time]     *)
   qbar = fields[[aPos]];          (* AntiQuark[flavor, spin, color, time] *)
