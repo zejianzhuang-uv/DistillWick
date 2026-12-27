@@ -81,11 +81,14 @@ This copies the package to `$UserBaseDirectory/Applications/DistillWick`. Runnin
 version and deletes the old one first. Then load the package in any session with
 
 ```mathematica
-<<DistillWick`
+<<DistillWick`                (* or: Needs["DistillWick`"] *)
 ```
 
 (start a new kernel session if an older version was already loaded). Without installing, you can also load the
 file directly: `Get["/path/to/DistillWick/DistillWick.wl", CharacterEncoding -> "UTF8"]`.
+
+Both can be evaluated again in the same kernel: `<<` reads the package again, `Needs` skips a package that is
+already loaded. Results computed before are kept.
 
 Loading prints a short message with the documentation link and the citation. To turn it off, set
 `$DistillWickStartupMessages = False` before loading.

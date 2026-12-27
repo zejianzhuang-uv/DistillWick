@@ -449,7 +449,10 @@ InstallDistillWick[]</code></pre></div>
 again installs the latest version and deletes the old one first. Then load the package in any
 session (start a new kernel if an older version was already loaded):</p>
 
-<div class="codebox"><div class="bar">Mathematica<button>Copy</button></div><pre><code class="language-wolfram">&lt;&lt;DistillWick`</code></pre></div>
+<div class="codebox"><div class="bar">Mathematica<button>Copy</button></div><pre><code class="language-wolfram">&lt;&lt;DistillWick`                (* or: Needs["DistillWick`"] *)</code></pre></div>
+
+<p>Both can be evaluated again in the same kernel: <code>&lt;&lt;</code> reads the package again,
+<code>Needs</code> skips a package that is already loaded. Results computed before are kept.</p>
 
 <p style="text-align:left">Without installing, load the file directly:
 <code>Get["/path/to/DistillWick/DistillWick.wl", CharacterEncoding -> "UTF8"]</code>.</p>
